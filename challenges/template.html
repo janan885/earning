@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenge - EarnEasy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary-color: #10b981;
+            --dark-color: #1f2937;
+            --light-color: #f9fafb;
+            --gray-color: #6b7280;
+            --light-gray: #f3f4f6;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Poppins', sans-serif;
+        }
+
+        body {
+            line-height: 1.7;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+            padding: 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+        }
+
+        .challenge-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .challenge-header h1 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .challenge-content {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: var(--light-gray);
+            border-radius: 8px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-back {
+            background: var(--gray-color);
+            margin-right: 1rem;
+        }
+
+        .btn-submit {
+            background: var(--secondary-color);
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .btn-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="challenge-header">
+            <h1 id="challengeTitle">Challenge Title</h1>
+            <p>Complete this challenge to earn $3.00</p>
+        </div>
+        
+        <div class="challenge-content" id="challengeContent">
+            <!-- Challenge content will be loaded here -->
+        </div>
+        
+        <div class="btn-container">
+            <a href="../earning-ways.html" class="btn btn-back">
+                <i class="fas fa-arrow-left"></i> Back to Challenges
+            </a>
+            <button class="btn btn-submit" id="submitChallenge">
+                Submit Your Work <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Get challenge ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const challengeId = urlParams.get('id');
+        
+        // This would normally come from a database
+        const challenges = {
+            'online-course': {
+                title: 'Complete an Online Course',
+                description: 'Finish any free online course (minimum 2 hours) and share your certificate or key learnings with us.',
+                instructions: `
+                    <h3>Instructions:</h3>
+                    <ol>
+                        <li>Choose any free online course from platforms like Coursera, edX, or Khan Academy</li>
+                        <li>Complete all required modules (minimum 2 hours of content)</li>
+                        <li>Submit your certificate of completion or a summary of what you learned</li>
+                        <li>Write a short paragraph about your experience</li>
+                    </ol>
+                    <h3>Submission Guidelines:</h3>
+                    <ul>
+                        <li>Upload your certificate or learning summary below</li>
+                        <li>Your submission will be reviewed within 24-48 hours</li>
+                        <li>You'll receive your reward via your preferred payment method</li>
+                    </ul>
+                `
+            },
+            // Add other challenges here
+        };
+
+        // Load challenge data
+        if (challengeId && challenges[challengeId]) {
+            const challenge = challenges[challengeId];
+            document.getElementById('challengeTitle').textContent = challenge.title;
+            document.getElementById('challengeContent').innerHTML = `
+                <p><strong>${challenge.description}</strong></p>
+                ${challenge.instructions}
+            `;
+        } else {
+            document.getElementById('challengeContent').innerHTML = `
+                <p>Challenge not found. Please return to the challenges page.</p>
+            `;
+        }
+
+        // Handle form submission
+        document.getElementById('submitChallenge').addEventListener('click', function() {
+            // Here you would typically handle the form submission
+            alert('Challenge submission would be processed here. In a real application, this would upload the files to a server.');
+        });
+    </script>
+</body>
+</html>

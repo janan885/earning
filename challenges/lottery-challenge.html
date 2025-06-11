@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Win the Lottery 10 Times in a Row - EarnEasy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8b5cf6;
+            --primary-light: #a78bfa;
+            --primary-dark: #7c3aed;
+            --secondary-color: #10b981;
+            --dark-color: #1f2937;
+            --light-color: #f9fafb;
+            --gray-color: #6b7280;
+            --light-gray: #f3f4f6;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Poppins', sans-serif;
+        }
+
+        body {
+            line-height: 1.7;
+            color: var(--dark-color);
+            background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .challenge-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .challenge-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .challenge-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .reward-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 1rem;
+            backdrop-filter: blur(5px);
+            font-size: 1.1rem;
+        }
+
+        .challenge-content {
+            padding: 2rem;
+        }
+
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section h2 i {
+            color: var(--primary-light);
+        }
+
+        p, ul, ol {
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+            line-height: 1.8;
+        }
+
+        ul, ol {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn i {
+            margin-right: 0.5rem;
+        }
+
+        .challenge-image {
+            width: 100%;
+            max-width: 600px;
+            margin: 2rem auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .challenge-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .warning-box {
+            background: #f8fafc;
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        .warning-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .submit-section {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 2rem;
+            border: 2px dashed #e2e8f0;
+        }
+
+        .submit-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .submit-instructions {
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+            color: var(--gray-color);
+        }
+
+        .odds-calculator {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+        }
+
+        .odds-calculator h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+
+        @media (max-width: 768px) {
+            .challenge-header h1 {
+                font-size: 1.6rem;
+            }
+            
+            .challenge-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="challenge-card">
+            <div class="challenge-header">
+                <h1>Win the Lottery 10 Times in a Row</h1>
+                <p>Test your luck with this nearly impossible challenge</p>
+                <div class="reward-badge">
+                    <i class="fas fa-trophy"></i> Earn $10,000.00
+                </div>
+            </div>
+            
+            <div class="challenge-content">
+                <div class="section">
+                    <h2><i class="fas fa-info-circle"></i> Challenge Description</h2>
+                    <p>Win any major national or state lottery 10 consecutive times. This challenge tests the limits of probability and luck, making it one of the most difficult challenges in existence.</p>
+                    
+                    <div class="challenge-image">
+                        <img src="https://images.unsplash.com/photo-1605106702732-9c280b5f8caf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80" alt="Lottery Challenge">
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2><i class="fas fa-tasks"></i> Challenge Requirements</h2>
+                    <ul>
+                        <li>Win any major national or state lottery 10 consecutive times</li>
+                        <li>Each win must be from a separate lottery drawing</li>
+                        <li>Must use the same numbers for each drawing</li>
+                        <li>Must provide official lottery documentation for each win</li>
+                        <li>Wins must occur within a 12-month period</li>
+                        <li>No limit on number of attempts</li>
+                    </ul>
+                </div>
+
+                <div class="odds-calculator">
+                    <h3><i class="fas fa-calculator"></i> Odds Calculator</h3>
+                    <p>The odds of winning a typical 6/49 lottery are approximately 1 in 14 million. The odds of winning 10 times in a row would be (1/14,000,000)^10, which is approximately 1 in 2.89 × 10^81.</p>
+                    <p>To put this in perspective:</p>
+                    <ul>
+                        <li>There are about 10^80 atoms in the observable universe</li>
+                        <li>You're more likely to be struck by lightning while being eaten by a shark (1 in 264 million)</li>
+                        <li>You're more likely to win an Olympic gold medal (1 in 662,000)</li>
+                        <li>You're more likely to become a movie star (1 in 1.5 million)</li>
+                    </ul>
+                </div>
+
+                <div class="warning-box">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Important Notice</h3>
+                    <p>This challenge is included as a joke to demonstrate the concept of compound probability. The odds of winning 10 consecutive lotteries are so astronomically low that it's effectively impossible. The reward is set at $10,000 because we're extremely confident we'll never have to pay it out. Please don't waste your money on lottery tickets expecting to complete this challenge.</p>
+                </div>
+
+                <div class="section">
+                    <h2><i class="fas fa-lightbulb"></i> Tips for Success</h2>
+                    <div class="tips">
+                        <h3><i class="fas fa-dice"></i> If You're Still Determined to Try</h3>
+                        <ul>
+                            <li>Choose numbers that haven't won recently (it doesn't affect the odds, but it reduces the chance of splitting the jackpot)</li>
+                            <li>Consider joining a lottery pool to increase your number of tickets</li>
+                            <li>Set a budget and stick to it - never spend more than you can afford to lose</li>
+                            <li>Remember that each lottery draw is an independent event</li>
+                        </ul>
+                        
+                        <h3><i class="fas fa-piggy-bank"></i> Better Alternatives</h3>
+                        <ul>
+                            <li>Invest the money you would spend on lottery tickets</li>
+                            <li>Start a side hustle with that time and money</li>
+                            <li>Learn a valuable skill that can increase your earning potential</li>
+                            <li>Consider the lottery as entertainment, not an investment</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="submit-section">
+                    <h3>Ready to Submit Your Attempt?</h3>
+                    <p class="submit-instructions">If by some miracle you've managed to win 10 lotteries in a row, upload your documentation below. Our team (and probably several news organizations) will be in touch.</p>
+                    <button id="submitWork" class="btn">
+                        <i class="fas fa-upload"></i> Submit Your Winning Tickets
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Handle form submission
+        document.getElementById('submitWork').addEventListener('click', function(e) {
+            e.preventDefault();
+            // In a real application, this would open a form to upload documentation
+            alert('Thank you for your submission! If you\'ve actually won 10 lotteries in a row, we\'ll be in touch after we pick our jaws up off the floor.');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paint the Mona Lisa with Your Feet - EarnEasy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ec4899;
+            --primary-light: #f472b6;
+            --primary-dark: #db2777;
+            --secondary-color: #8b5cf6;
+            --dark-color: #1f2937;
+            --light-color: #f9fafb;
+            --gray-color: #6b7280;
+            --light-gray: #f3f4f6;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Poppins', sans-serif;
+        }
+
+        body {
+            line-height: 1.7;
+            color: var(--dark-color);
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .challenge-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .challenge-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .challenge-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .reward-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 1rem;
+            backdrop-filter: blur(5px);
+            font-size: 1.1rem;
+        }
+
+        .challenge-content {
+            padding: 2rem;
+        }
+
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section h2 i {
+            color: var(--primary-light);
+        }
+
+        p, ul, ol {
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+            line-height: 1.8;
+        }
+
+        ul, ol {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn i {
+            margin-right: 0.5rem;
+        }
+
+        .challenge-image {
+            width: 100%;
+            max-width: 600px;
+            margin: 2rem auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .challenge-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .warning-box {
+            background: #f8fafc;
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        .warning-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .submit-section {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 2rem;
+            border: 2px dashed #e2e8f0;
+        }
+
+        .submit-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .submit-instructions {
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+            color: var(--gray-color);
+        }
+
+        @media (max-width: 768px) {
+            .challenge-header h1 {
+                font-size: 1.6rem;
+            }
+            
+            .challenge-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="challenge-card">
+            <div class="challenge-header">
+                <h1>Paint the Mona Lisa with Your Feet</h1>
+                <div class="reward-badge">
+                    <i class="fas fa-trophy"></i> Reward: $3.00
+                </div>
+            </div>
+            
+            <div class="challenge-content">
+                <div class="challenge-image">
+                    <img src="../images/mona-lisa-feet.jpg" alt="Mona Lisa painting with feet">
+                </div>
+                
+                <div class="section">
+                    <h2><i class="fas fa-info-circle"></i> Challenge Description</h2>
+                    <p>Create an exact replica of Leonardo da Vinci's Mona Lisa using only your feet to paint. No digital assistance or hand use is allowed. The final painting must be indistinguishable from the original to the naked eye.</p>
+                </div>
+                
+                <div class="section">
+                    <h2><i class="fas fa-tasks"></i> Requirements</h2>
+                    <ul>
+                        <li>Must be painted using only your feet (no hands or other body parts)</li>
+                        <li>Must match the original Mona Lisa in size (77 cm × 53 cm)</li>
+                        <li>Must use traditional oil paints on poplar wood panel</li>
+                        <li>No digital tools, projectors, or tracing allowed</li>
+                        <li>Must be completed within 1 year of acceptance</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Important Note</h3>
+                    <p>This challenge requires exceptional foot dexterity and years of practice. Most people take decades to develop the necessary skills to paint with their feet at a professional level. We recommend extensive training before attempting this challenge.</p>
+                </div>
+                
+                <div class="section">
+                    <h2><i class="fas fa-lightbulb"></i> Tips</h2>
+                    <ul>
+                        <li>Start with basic foot painting exercises to develop control</li>
+                        <li>Practice holding different brush sizes with your toes</li>
+                        <li>Work on a floor easel at a comfortable height</li>
+                        <li>Use a mirror to check your progress from different angles</li>
+                        <li>Consider taking foot painting classes if available</li>
+                    </ul>
+                </div>
+                
+                <div class="submit-section">
+                    <h3>Ready to Submit Your Work?</h3>
+                    <p class="submit-instructions">Upload high-quality photos of your completed Mona Lisa painting from multiple angles, along with a video showing your foot painting technique.</p>
+                    <button id="submitWork" class="btn">
+                        <i class="fas fa-upload"></i> Submit Your Painting
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('submitWork').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Thank you for your submission! Your Mona Lisa painting will be reviewed by our team of art experts. If approved, you will receive your $3.00 reward.');
+        });
+    </script>
+</body>
+</html>

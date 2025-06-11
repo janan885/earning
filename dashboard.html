@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>User Dashboard</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .dashboard-container {
+      max-width: 480px;
+      width: 100%;
+      margin: 40px auto 0 auto;
+      padding: 0 10px;
+    }
+    .profile-section {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 24px;
+      background: rgba(255,255,255,0.10);
+      border-radius: 16px;
+      padding: 18px 16px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.10);
+    }
+    .avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffd700, #ff9900);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      color: #fff;
+      font-weight: bold;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.13);
+      border: 3px solid #fff3;
+      user-select: none;
+    }
+    .profile-info {
+      flex: 1;
+    }
+    .profile-info input {
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 6px;
+      padding: 3px 8px;
+      margin-bottom: 4px;
+      outline: none;
+      background: #fff2;
+      color: #fff;
+      font-family: inherit;
+      width: 120px;
+    }
+    .profile-info input:disabled {
+      background: transparent;
+      color: #ffd700;
+      font-weight: 600;
+      border: none;
+    }
+    .profile-info .edit-btn {
+      background: none;
+      border: none;
+      color: #ffd700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .profile-info .edit-btn:active {
+      color: #fff;
+    }
+    .profile-info .join-date {
+      font-size: 0.95rem;
+      color: #b3b3ff;
+      margin-top: 2px;
+    }
+    .settings-btn {
+      background: none;
+      border: none;
+      color: #ffd700;
+      font-size: 1.5rem;
+      cursor: pointer;
+      margin-left: 8px;
+      transition: color 0.2s;
+    }
+    .settings-btn:hover {
+      color: #fff;
+    }
+    h1 {
+      font-size: 2.1rem;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+      color: #ffd700;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      text-align: center;
+    }
+    .summary-cards {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .card {
+      background: rgba(255,255,255,0.10);
+      border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.13);
+      padding: 22px 18px;
+      min-width: 120px;
+      text-align: center;
+      flex: 1 1 120px;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      color: #ffd700;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .card-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .card-anim {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+      animation: bounce 1.2s infinite alternate;
+      display: inline-block;
+    }
+    @keyframes bounce {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-7px); }
+    }
+    .referral-box {
+      background: rgba(0,0,0,0.13);
+      border-radius: 12px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      color: #fff;
+      font-size: 1.05rem;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ref-link {
+      background: #fff2;
+      color: #ffd700;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.98rem;
+      margin-right: 8px;
+      user-select: all;
+    }
+    .copy-btn {
+      background: linear-gradient(135deg, #ffd700, #ff9900);
+      color: #222;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 12px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .copy-btn:active {
+      background: #ffd700;
+    }
+    .history-box {
+      background: rgba(0,0,0,0.13);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 18px;
+      margin-bottom: 30px;
+    }
+    .history-box h3 {
+      color: #ffd700;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+    .history-list {
+      font-size: 15px;
+      list-style: disc inside;
+      color: #fff;
+      text-align: left;
+      margin: 0;
+      padding: 0;
+    }
+    @media (max-width: 600px) {
+      .dashboard-container { max-width: 98vw; }
+      h1 { font-size: 1.3rem; }
+      .summary-cards { flex-direction: column; gap: 10px; }
+      .profile-section { flex-direction: column; gap: 10px; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+    <div class="profile-section">
+      <div class="avatar" id="avatar">👤</div>
+      <div class="profile-info">
+        <input id="username" value="User" disabled />
+        <button class="edit-btn" id="editNameBtn" title="Edit Username">✏️</button>
+        <div class="join-date" id="joinDate">Joined: --/--/----</div>
+      </div>
+      <button class="settings-btn" title="Settings (coming soon)">⚙️</button>
+    </div>
+    <h1>User Dashboard</h1>
+    <div class="motivation" id="motivationMsg"></div>
+    <div class="summary-cards">
+      <div class="card">
+        <div class="card-anim">💰</div>
+        <div class="card-title">Today's Reward</div>
+        <div class="card-value" id="todayReward">$0.000</div>
+      </div>
+      <div class="card">
+        <div class="card-anim">🔥</div>
+        <div class="card-title">Current Streak</div>
+        <div class="card-value" id="streak">0 days</div>
+      </div>
+      <div class="card">
+        <div class="card-anim">🏆</div>
+        <div class="card-title">Total Earned</div>
+        <div class="card-value" id="totalEarned">$0.000</div>
+      </div>
+      <div class="card">
+        <div class="card-anim">💳</div>
+        <div class="card-title">Current Balance</div>
+        <div class="card-value" id="currentBalance">$0.000</div>
+        <button class="copy-btn" id="depositBtn" style="margin-top:8px;width:90px;">Deposit</button>
+        <button class="copy-btn" id="withdrawBtn" style="margin-top:8px;width:90px;background:linear-gradient(135deg,#e74c3c,#f39c12);color:#fff;">Withdraw</button>
+      </div>
+    </div>
+    <div class="referral-box">
+      <span>Referral Link:</span>
+      <span class="ref-link" id="refLink">https://yourapp.com/ref/USER123</span>
+      <button class="copy-btn" id="copyBtn">Copy</button>
+    </div>
+    <div class="history-box">
+      <h3>Recent Activity</h3>
+      <ul class="history-list" id="historyList"></ul>
+    </div>
+  </div>
+  <!-- Deposit/Withdraw Modal -->
+  <div id="modalBg" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center;">
+    <div id="modalBox" style="background:#fff;border-radius:16px;max-width:320px;width:90vw;padding:28px 18px;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,0.18);color:#222;position:relative;">
+      <span id="closeModal" style="position:absolute;top:10px;right:18px;font-size:1.5rem;cursor:pointer;color:#888;">&times;</span>
+      <h2 id="modalTitle">Deposit</h2>
+      <select id="modalMethod" style="display:none;margin-bottom:12px;padding:7px 10px;border-radius:7px;border:1px solid #ccc;font-size:1.05rem;width:85%;">
+        <option value="">Select Method</option>
+        <option value="EasyPaisa">EasyPaisa</option>
+        <option value="JazzCash">JazzCash</option>
+        <option value="Bank ATM Card">Bank ATM Card</option>
+      </select>
+      <input id="modalNumber" type="text" maxlength="11" placeholder="Enter Mobile Number" style="display:none;margin-bottom:12px;padding:8px 14px;border-radius:8px;border:1px solid #ccc;font-size:1.05rem;width:80%;" />
+      <input id="modalOTP" type="text" maxlength="6" placeholder="Enter OTP" style="display:none;margin-bottom:12px;padding:8px 14px;border-radius:8px;border:1px solid #ccc;font-size:1.05rem;width:80%;" />
+      <input id="modalAmount" type="number" min="0.001" step="0.001" placeholder="$0.000" style="margin:18px 0 12px 0;padding:8px 14px;border-radius:8px;border:1px solid #ccc;font-size:1.1rem;width:80%;" />
+      <br>
+      <button class="copy-btn" id="modalActionBtn" style="width:120px;">Confirm</button>
+      <div id="modalMsg" style="margin-top:10px;color:#e74c3c;font-size:0.98rem;"></div>
+    </div>
+  </div>
+  <script>
+    // Rewards list: streak wise (same as daily-login-reward.html)
+    const rewards = [0.002, 0.005, 0.01, 0.02, 0.03, 0.04, 0.05];
+    let lastClaim = localStorage.getItem('dailyLastClaim') || '';
+    let streak = parseInt(localStorage.getItem('dailyStreak')||'0');
+    let history = JSON.parse(localStorage.getItem('dailyRewardHistory')||'[]');
+    let joinDate = localStorage.getItem('joinDate');
+    if(!joinDate) {
+      joinDate = new Date().toISOString().slice(0,10);
+      localStorage.setItem('joinDate', joinDate);
+    }
+    // Profile
+    const usernameInput = document.getElementById('username');
+    const editNameBtn = document.getElementById('editNameBtn');
+    const avatar = document.getElementById('avatar');
+    const joinDateEl = document.getElementById('joinDate');
+    let username = localStorage.getItem('dashboardUsername') || 'User';
+    usernameInput.value = username;
+    joinDateEl.textContent = 'Joined: ' + joinDate;
+    // Avatar random emoji
+    if(!localStorage.getItem('dashboardAvatar')) {
+      const emojis = ['👤','🧑','🦸','🧙','🧑‍💻','🧑‍🎨','🧑‍🚀','🧑‍🔬','🧑‍🏫','🧑‍🌾','🧑‍🍳','🧑‍🎤','🧑‍🚒','🧑‍✈️'];
+      localStorage.setItem('dashboardAvatar', emojis[Math.floor(Math.random()*emojis.length)]);
+    }
+    avatar.textContent = localStorage.getItem('dashboardAvatar');
+    editNameBtn.onclick = function() {
+      usernameInput.disabled = false;
+      usernameInput.focus();
+    };
+    usernameInput.onblur = function() {
+      usernameInput.disabled = true;
+      username = usernameInput.value.trim() || 'User';
+      localStorage.setItem('dashboardUsername', username);
+    };
+    usernameInput.onkeydown = function(e) {
+      if(e.key==='Enter') {
+        usernameInput.blur();
+      }
+    };
+    // Motivation message
+    const motivationMsg = document.getElementById('motivationMsg');
+    if(streak >= 7) {
+      motivationMsg.textContent = "Amazing! You've completed a 7-day streak! Keep it up!";
+    } else if(streak >= 3) {
+      motivationMsg.textContent = "Great job! You're on a " + streak + "-day streak!";
+    } else if(streak === 0) {
+      motivationMsg.textContent = "Start your streak by claiming your first reward!";
+    } else {
+      motivationMsg.textContent = "Keep going!";
+    }
+    // Calculate total earned
+    let total = 0;
+    history.forEach(item => {
+      const match = item.match(/\$(\d+\.\d{3})/);
+      if(match) total += parseFloat(match[1]);
+    });
+    // Today's reward
+    let todayReward = '$0.000';
+    if(lastClaim === new Date().toISOString().slice(0,10) && streak > 0) {
+      todayReward = `$${rewards[streak-1].toFixed(3)}`;
+    } else if(streak > 0) {
+      todayReward = `$${rewards[(streak-1)%7].toFixed(3)}`;
+    }
+    document.getElementById('todayReward').textContent = todayReward;
+    document.getElementById('streak').textContent = streak + ' days';
+    document.getElementById('totalEarned').textContent = '$' + total.toFixed(3);
+    // Referral link
+    const refLink = document.getElementById('refLink');
+    const copyBtn = document.getElementById('copyBtn');
+    refLink.textContent = 'https://yourapp.com/ref/' + (username.replace(/\s+/g,'').toUpperCase() || 'USER123');
+    copyBtn.onclick = function() {
+      navigator.clipboard.writeText(refLink.textContent);
+      copyBtn.textContent = 'Copied!';
+      setTimeout(()=>copyBtn.textContent='Copy', 1200);
+    };
+    // Deposit/Withdraw logic
+    let deposits = parseFloat(localStorage.getItem('dashboardDeposits')||'0');
+    let withdrawals = parseFloat(localStorage.getItem('dashboardWithdrawals')||'0');
+    let dwHistory = JSON.parse(localStorage.getItem('dashboardDWHistory')||'[]');
+    // Calculate current balance
+    let currentBalance = deposits + total - withdrawals;
+    document.getElementById('currentBalance').textContent = '$' + currentBalance.toFixed(3);
+    // Modal logic
+    const modalBg = document.getElementById('modalBg');
+    const modalBox = document.getElementById('modalBox');
+    const closeModal = document.getElementById('closeModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalAmount = document.getElementById('modalAmount');
+    const modalActionBtn = document.getElementById('modalActionBtn');
+    const modalMsg = document.getElementById('modalMsg');
+    let modalType = '';
+    document.getElementById('depositBtn').onclick = function() {
+      modalType = 'deposit';
+      modalTitle.textContent = 'Deposit';
+      modalAmount.value = '';
+      modalMsg.textContent = '';
+      document.getElementById('modalMethod').style.display = 'block';
+      document.getElementById('modalMethod').value = '';
+      document.getElementById('modalNumber').style.display = 'none';
+      document.getElementById('modalNumber').value = '';
+      document.getElementById('modalOTP').style.display = 'none';
+      document.getElementById('modalOTP').value = '';
+      modalBg.style.display = 'flex';
+    };
+    document.getElementById('withdrawBtn').onclick = function() {
+      modalType = 'withdraw';
+      modalTitle.textContent = 'Withdraw';
+      modalAmount.value = '';
+      modalMsg.textContent = '';
+      document.getElementById('modalMethod').style.display = 'none';
+      document.getElementById('modalNumber').style.display = 'none';
+      document.getElementById('modalOTP').style.display = 'none';
+      modalBg.style.display = 'flex';
+    };
+    closeModal.onclick = function() {
+      modalBg.style.display = 'none';
+    };
+    modalBg.onclick = function(e) {
+      if(e.target === modalBg) modalBg.style.display = 'none';
+    };
+    // Show number input if method is EasyPaisa/JazzCash
+    document.getElementById('modalMethod').onchange = function() {
+      const method = this.value;
+      if(method === 'EasyPaisa' || method === 'JazzCash') {
+        document.getElementById('modalNumber').style.display = 'block';
+      } else {
+        document.getElementById('modalNumber').style.display = 'none';
+      }
+      document.getElementById('modalOTP').style.display = 'none';
+      document.getElementById('modalOTP').value = '';
+    };
+    let otpStep = false;
+    modalActionBtn.onclick = function() {
+      let amt = parseFloat(modalAmount.value);
+      if(isNaN(amt) || amt <= 0) {
+        modalMsg.textContent = 'Enter a valid amount.';
+        return;
+      }
+      if(modalType === 'deposit') {
+        const method = document.getElementById('modalMethod').value;
+        const number = document.getElementById('modalNumber').value.trim();
+        const otpInput = document.getElementById('modalOTP');
+        if(!method) {
+          modalMsg.textContent = 'Please select a deposit method.';
+          return;
+        }
+        if((method === 'EasyPaisa' || method === 'JazzCash')) {
+          if(!otpStep) {
+            if(!number.match(/^03\d{9}$/)) {
+              modalMsg.textContent = 'Enter a valid 11-digit mobile number (03xxxxxxxxx).';
+              return;
+            }
+            // Simulate sending OTP
+            otpStep = true;
+            otpInput.style.display = 'block';
+            modalMsg.textContent = 'OTP sent to your number. Enter 123456 to confirm.';
+            modalActionBtn.textContent = 'Verify OTP';
+            return;
+          } else {
+            if(otpInput.value !== '123456') {
+              modalMsg.textContent = 'Invalid OTP. Please try again.';
+              return;
+            }
+            // OTP correct, complete deposit
+            otpStep = false;
+            otpInput.style.display = 'none';
+            modalActionBtn.textContent = 'Confirm';
+            modalMsg.textContent = '';
+          }
+        }
+        deposits += amt;
+        localStorage.setItem('dashboardDeposits', deposits);
+        dwHistory.push({type:'Deposit', amount:amt, method:method, number: (method==='EasyPaisa'||method==='JazzCash')?number:'', date:new Date().toISOString().slice(0,16).replace('T',' ')});
+        localStorage.setItem('dashboardDWHistory', JSON.stringify(dwHistory));
+        modalBg.style.display = 'none';
+        otpInput.style.display = 'none';
+        modalActionBtn.textContent = 'Confirm';
+        modalMsg.textContent = '';
+      } else if(modalType === 'withdraw') {
+        otpStep = false;
+        document.getElementById('modalOTP').style.display = 'none';
+        modalActionBtn.textContent = 'Confirm';
+        if(amt > (deposits + total - withdrawals)) {
+          modalMsg.textContent = 'Insufficient balance.';
+          return;
+        }
+        withdrawals += amt;
+        localStorage.setItem('dashboardWithdrawals', withdrawals);
+        dwHistory.push({type:'Withdraw', amount:amt, date:new Date().toISOString().slice(0,16).replace('T',' ')});
+        localStorage.setItem('dashboardDWHistory', JSON.stringify(dwHistory));
+        modalBg.style.display = 'none';
+      }
+      // Update balance and activity
+      currentBalance = deposits + total - withdrawals;
+      document.getElementById('currentBalance').textContent = '$' + currentBalance.toFixed(3);
+      updateDWHistory();
+    };
+    function updateDWHistory() {
+      // Show last 5 deposit/withdraw in activity
+      const historyList = document.getElementById('historyList');
+      historyList.innerHTML = '';
+      dwHistory.slice(-5).reverse().forEach(item => {
+        if(item.type === 'Deposit') {
+          if(item.method === 'EasyPaisa' || item.method === 'JazzCash') {
+            li.textContent = `${item.type} (${item.method}, ${item.number}): $${item.amount.toFixed(3)} (${item.date})`;
+          } else {
+            li.textContent = `${item.type} (${item.method}): $${item.amount.toFixed(3)} (${item.date})`;
+          }
+        } else {
+          li.textContent = `${item.type}: $${item.amount.toFixed(3)} (${item.date})`;
+        }
+        historyList.appendChild(li);
+      });
+      // Show last 7 reward claims
+      history.slice(-7).reverse().forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        historyList.appendChild(li);
+      });
+    }
+    updateDWHistory();
+  </script>
+</body>
+</html> 

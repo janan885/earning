@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spin & Win - Pro Version</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    }
+
+    .game-box {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      text-align: center;
+    }
+
+    .wheel-container {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      margin: auto;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+    }
+
+    .pointer {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 20px solid transparent;
+      border-right: 20px solid transparent;
+      border-bottom: 30px solid #ffdd00;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+      z-index: 2;
+    }
+
+    .btn {
+      margin-top: 30px;
+      background: linear-gradient(135deg, #ffd700, #ff9900);
+      padding: 12px 28px;
+      font-size: 18px;
+      border: none;
+      border-radius: 50px;
+      color: #000;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    .result {
+      margin-top: 25px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #00ffcc;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    }
+
+    @media (max-width: 400px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+      .wheel-container {
+        width: 250px;
+        height: 250px;
+      }
+      .btn {
+        font-size: 16px;
+        padding: 10px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎯 Spin & Win</h1>
+  <div class="game-box">
+    <div style="margin-bottom:18px;">
+      <input id="userNameInput" type="text" placeholder="Enter your name" style="padding:7px 14px;border-radius:8px;border:none;font-size:15px;outline:none;width:160px;"> 
+      <button class="btn" id="setNameBtn" style="margin-top:0;margin-left:8px;padding:8px 18px;font-size:15px;">Set Name</button>
+    </div>
+    <div class="wheel-container">
+      <canvas id="wheelCanvas" width="300" height="300"></canvas>
+      <div class="pointer" id="pointer"></div>
+    </div>
+    <button class="btn" id="spinBtn" onclick="spin()">Spin Now</button>
+    <div class="result" id="resultText"></div>
+    <button class="btn" id="claimBtn" style="display:none;margin-top:10px;">Claim Reward</button>
+    <button class="btn" id="shareBtn" style="display:none;margin-top:10px;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;">Share Result</button>
+    <button class="btn" id="resetBtn" style="margin-top:10px;background:linear-gradient(135deg,#e74c3c,#f39c12);color:#fff;">Reset Spins</button>
+    <div style="margin-top:18px;color:#ffd700;font-weight:600;">Spins left today: <span id="spinsLeft">3</span></div>
+    <div id="rewardStatsBox" style="margin-top:18px;text-align:left;max-width:300px;margin-left:auto;margin-right:auto;background:rgba(0,0,0,0.13);border-radius:12px;padding:10px 16px;">
+      <div style="font-weight:600;color:#ffd700;margin-bottom:6px;">Reward Stats:</div>
+      <ul id="rewardStats" style="font-size:15px;list-style:disc inside;"></ul>
+    </div>
+    <div id="spinHistoryBox" style="margin-top:22px;text-align:left;max-width:300px;margin-left:auto;margin-right:auto;background:rgba(0,0,0,0.15);border-radius:12px;padding:10px 16px;">
+      <div style="font-weight:600;color:#00ffcc;margin-bottom:6px;">Spin History:</div>
+      <ul id="spinHistory" style="font-size:15px;list-style:disc inside;"></ul>
+    </div>
+  </div>
+  <div class="game-box" style="margin-top:30px;background:rgba(255,255,255,0.08);">
+    <h2 style="font-size:1.3rem;color:#ffd700;margin-bottom:10px;">How to Play</h2>
+    <ul style="text-align:left;font-size:15px;max-width:350px;margin:auto;line-height:1.7;">
+      <li>Apna naam enter karo, phir spin karo!</li>
+      <li>Rozana 3 free spins milte hain. Reset button se test ke liye reset bhi kar sakte ho.</li>
+      <li>Jeetne ke baad reward claim karo aur dosto se share karo.</li>
+      <li>Spin history, reward stats aur leaderboard check karo.</li>
+    </ul>
+  </div>
+  <div class="game-box" style="margin-top:30px;background:rgba(255,255,255,0.10);">
+    <h2 style="font-size:1.2rem;color:#00ffcc;margin-bottom:10px;">🏆 Leaderboard</h2>
+    <ul id="leaderboard" style="font-size:15px;max-width:350px;margin:auto;line-height:1.7;list-style:decimal inside;color:#ffd700;"></ul>
+  </div>
+
+  <audio id="spinSound" src="https://assets.mixkit.co/active_storage/sfx/2097/2097-preview.mp3"></audio>
+  <audio id="winSound" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.mp3"></audio>
+  <audio id="loseSound" src="https://assets.mixkit.co/active_storage/sfx/2745/2745-preview.mp3"></audio>
+
+  <script>
+    const canvas = document.getElementById('wheelCanvas');
+    const ctx = canvas.getContext('2d');
+    const segments = ["💰 100 Rs", "❌ Try Again", "🎁 50 Rs", "😢 Better Luck", "💸 10 Rs", "🔄 Free Spin"];
+    const colors = ["#e74c3c", "#2980b9", "#27ae60", "#f39c12", "#8e44ad", "#1abc9c"];
+    const segAngle = 360 / segments.length;
+    let angle = 0;
+    let spinning = false;
+    let spinsLeft = 3;
+    let spinHistory = [];
+    let rewardStats = {};
+    let userName = localStorage.getItem('spinUserName') || '';
+    let leaderboard = JSON.parse(localStorage.getItem('spinLeaderboard')||'[]');
+    const spinsLeftEl = document.getElementById('spinsLeft');
+    const spinBtn = document.getElementById('spinBtn');
+    const claimBtn = document.getElementById('claimBtn');
+    const shareBtn = document.getElementById('shareBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const spinHistoryEl = document.getElementById('spinHistory');
+    const rewardStatsEl = document.getElementById('rewardStats');
+    const spinSound = document.getElementById('spinSound');
+    const winSound = document.getElementById('winSound');
+    const loseSound = document.getElementById('loseSound');
+    const userNameInput = document.getElementById('userNameInput');
+    const setNameBtn = document.getElementById('setNameBtn');
+    const leaderboardEl = document.getElementById('leaderboard');
+    const pointer = document.getElementById('pointer');
+    let lastResult = null;
+    userNameInput.value = userName;
+
+    function drawWheel() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < segments.length; i++) {
+        const start = (angle + i * segAngle) * Math.PI / 180;
+        const end = (angle + (i + 1) * segAngle) * Math.PI / 180;
+
+        ctx.beginPath();
+        ctx.moveTo(150, 150);
+        ctx.arc(150, 150, 150, start, end);
+        ctx.fillStyle = colors[i];
+        ctx.fill();
+
+        // Text
+        ctx.save();
+        ctx.translate(150, 150);
+        ctx.rotate((angle + i * segAngle + segAngle / 2) * Math.PI / 180);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 14px sans-serif";
+        ctx.fillText(segments[i], 130, 5);
+        ctx.restore();
+      }
+    }
+
+    drawWheel();
+
+    function updateSpinsLeft() {
+      spinsLeftEl.textContent = spinsLeft;
+      spinBtn.disabled = spinsLeft <= 0 || !userName;
+      spinBtn.style.opacity = spinsLeft <= 0 || !userName ? 0.5 : 1;
+    }
+    function updateHistory() {
+      spinHistoryEl.innerHTML = '';
+      spinHistory.slice(-5).reverse().forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        spinHistoryEl.appendChild(li);
+      });
+    }
+    function updateRewardStats() {
+      rewardStatsEl.innerHTML = '';
+      Object.keys(rewardStats).forEach(key => {
+        const li = document.createElement('li');
+        li.textContent = `${key}: ${rewardStats[key]}`;
+        rewardStatsEl.appendChild(li);
+      });
+    }
+    function updateLeaderboard() {
+      leaderboardEl.innerHTML = '';
+      leaderboard.slice(0,5).forEach((entry,i)=>{
+        const li = document.createElement('li');
+        li.textContent = `${entry.name} - ${entry.reward}`;
+        leaderboardEl.appendChild(li);
+      });
+    }
+    function triggerConfetti() {
+      for(let i=0;i<30;i++){
+        const conf = document.createElement('span');
+        conf.textContent = ['🎉','✨','🎊','💎','🪙'][Math.floor(Math.random()*5)];
+        conf.style.position = 'fixed';
+        conf.style.left = Math.random()*100 + 'vw';
+        conf.style.top = '-5vh';
+        conf.style.fontSize = (24 + Math.random()*32) + 'px';
+        conf.style.opacity = 0.85;
+        conf.style.transition = 'top 2.2s cubic-bezier(0.4,0,0.2,1), transform 2.2s';
+        conf.style.zIndex = 9999;
+        document.body.appendChild(conf);
+        setTimeout(()=>{
+          conf.style.top = (80 + Math.random()*15) + 'vh';
+          conf.style.transform = `rotate(${Math.random()*360}deg)`;
+        }, 50);
+        setTimeout(()=>conf.remove(), 2500);
+      }
+    }
+    setNameBtn.onclick = function() {
+      userName = userNameInput.value.trim();
+      localStorage.setItem('spinUserName', userName);
+      updateSpinsLeft();
+    }
+    resetBtn.onclick = function() {
+      spinsLeft = 3;
+      spinHistory = [];
+      rewardStats = {};
+      updateSpinsLeft();
+      updateHistory();
+      updateRewardStats();
+    }
+    shareBtn.onclick = function() {
+      if(lastResult && userName){
+        const shareText = `${userName} just won: ${lastResult} on Spin & Win! Try your luck!`;
+        const url = encodeURIComponent(window.location.href);
+        const text = encodeURIComponent(shareText);
+        const wa = `https://wa.me/?text=${text}%20${url}`;
+        window.open(wa, '_blank');
+      }
+    }
+    function spin() {
+      if (spinning || spinsLeft <= 0 || !userName) return;
+      spinning = true;
+      spinBtn.disabled = true;
+      spinSound.currentTime = 0; spinSound.play();
+      document.getElementById("resultText").innerText = "";
+      claimBtn.style.display = 'none';
+      shareBtn.style.display = 'none';
+      pointer.style.transition = '';
+      pointer.style.transform = 'translateX(-50%) scale(1)';
+      const spinAngle = Math.floor(3600 + Math.random() * 1000); // 10+ rotations
+      const duration = 5000;
+      const start = Date.now();
+      const interval = setInterval(() => {
+        const now = Date.now();
+        const elapsed = now - start;
+        const progress = elapsed / duration;
+        if (progress >= 1) {
+          clearInterval(interval);
+          angle += spinAngle;
+          angle %= 360;
+          spinning = false;
+          spinsLeft--;
+          updateSpinsLeft();
+          showResult();
+        } else {
+          angle += spinAngle * (1 - Math.cos(progress * Math.PI)) / 2;
+          angle %= 360;
+          drawWheel();
+        }
+      }, 16);
+    }
+    function showResult() {
+      const normalized = (360 - angle + segAngle / 2) % 360;
+      const index = Math.floor(normalized / segAngle);
+      const result = segments[index];
+      lastResult = result;
+      document.getElementById("resultText").innerText = `🎉 You got: ${result}`;
+      spinHistory.push(result);
+      rewardStats[result] = (rewardStats[result]||0)+1;
+      updateHistory();
+      updateRewardStats();
+      if(result.includes('💰') || result.includes('🎁') || result.includes('💸') || result.includes('🔄')){
+        winSound.currentTime = 0; winSound.play();
+        triggerConfetti();
+        claimBtn.style.display = 'inline-block';
+        shareBtn.style.display = 'inline-block';
+        // Leaderboard update
+        leaderboard.unshift({name:userName,reward:result});
+        leaderboard = leaderboard.slice(0,10);
+        localStorage.setItem('spinLeaderboard', JSON.stringify(leaderboard));
+        updateLeaderboard();
+        // Pointer animation
+        pointer.style.transition = 'transform 0.5s cubic-bezier(0.4,2,0.2,1)';
+        pointer.style.transform = 'translateX(-50%) scale(1.25)';
+        setTimeout(()=>{
+          pointer.style.transform = 'translateX(-50%) scale(1)';
+        }, 500);
+      } else {
+        loseSound.currentTime = 0; loseSound.play();
+        claimBtn.style.display = 'none';
+        shareBtn.style.display = 'none';
+      }
+    }
+    claimBtn.onclick = function() {
+      if(lastResult){
+        alert('Reward claimed: ' + lastResult);
+        claimBtn.style.display = 'none';
+      }
+    }
+    updateSpinsLeft();
+    updateHistory();
+    updateRewardStats();
+    updateLeaderboard();
+  </script>
+
+</body>
+</html>

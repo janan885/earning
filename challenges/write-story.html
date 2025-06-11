@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write a Short Story - EarnEasy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3b82f6;
+            --primary-light: #60a5fa;
+            --primary-dark: #2563eb;
+            --secondary-color: #8b5cf6;
+            --dark-color: #1f2937;
+            --light-color: #f9fafb;
+            --gray-color: #6b7280;
+            --light-gray: #f3f4f6;
+            --white: #ffffff;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Poppins', sans-serif;
+        }
+
+        body {
+            line-height: 1.7;
+            color: var(--dark-color);
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .challenge-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .challenge-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .challenge-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .reward-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 1rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .challenge-content {
+            padding: 2rem;
+        }
+
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .steps {
+            list-style-type: none;
+            counter-reset: step-counter;
+        }
+
+        .steps li {
+            position: relative;
+            padding-left: 3.5rem;
+            margin-bottom: 1.5rem;
+            counter-increment: step-counter;
+            line-height: 1.6;
+        }
+
+        .steps li:before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: var(--primary-color);
+            color: white;
+            width: 2.2rem;
+            height: 2.2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.9rem 1.8rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--light-gray);
+            transform: translateY(-2px);
+        }
+
+        .btn i {
+            font-size: 0.9em;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .prompt-card {
+            background: #eff6ff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--primary-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .prompt-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .story-example {
+            background: white;
+            border: 1px solid #dbeafe;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .story-example h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .story-example .excerpt {
+            font-style: italic;
+            color: #4b5563;
+            border-left: 3px solid #dbeafe;
+            padding-left: 1rem;
+            margin: 1rem 0;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .tip-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid #dbeafe;
+            transition: var(--transition);
+        }
+
+        .tip-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .tip-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .word-count {
+            display: inline-block;
+            background: #dbeafe;
+            color: var(--primary-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .challenge-header h1 {
+                font-size: 1.6rem;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+                padding: 1rem 1.5rem;
+            }
+
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="challenge-card">
+            <div class="challenge-header">
+                <h1>Write a Short Story</h1>
+                <p>Craft an engaging short story and share it with the world</p>
+                <div class="reward-badge">
+                    <i class="fas fa-coins"></i> Earn $3.00
+                </div>
+            </div>
+            
+            <div class="challenge-content">
+                <div class="section">
+                    <h2>📚 Challenge Description</h2>
+                    <p>Write an original short story (500-1000 words) on any topic of your choice. Let your imagination run wild and create compelling characters, an engaging plot, and a satisfying conclusion.</p>
+                </div>
+                
+                <div class="section">
+                    <h2>✍️ How to Complete</h2>
+                    <ul class="steps">
+                        <li><strong>Choose a topic</strong>: Pick a theme or idea that excites you</li>
+                        <li><strong>Plan your story</strong>: Outline the main plot points</li>
+                        <li><strong>Write your first draft</strong>: Focus on getting your ideas down</li>
+                        <li><strong>Revise and edit</strong>: Polish your story for clarity and impact</li>
+                        <li><strong>Proofread</strong>: Check for grammar and spelling errors</li>
+                        <li><strong>Submit</strong>: Share your final story with us</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>💡 Story Prompts</h2>
+                    <p>If you're looking for inspiration, here are some prompts to get you started:</p>
+                    
+                    <div class="prompt-card">
+                        <h4><i class="fas fa-lightbulb"></i> The Mysterious Package</h4>
+                        <p>You receive a package with no return address. Inside is an object that changes your life forever. What is it, and what happens next?</p>
+                    </div>
+
+                    <div class="prompt-card">
+                        <h4><i class="fas fa-lightbulb"></i> The Last Day</h4>
+                        <p>Write about someone experiencing their last day on Earth, knowing the world will end at midnight. How do they spend their final hours?</p>
+                    </div>
+
+                    <div class="prompt-card">
+                        <h4><i class="fas fa-lightbulb"></i> The Time Traveler's Diary</h4>
+                        <p>You find a journal that predicts future events with perfect accuracy. Then you notice today's date is the last entry...</p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>📝 Writing Tips</h2>
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <h4><i class="fas fa-book-open"></i> Show, Don't Tell</h4>
+                            <p>Instead of telling readers what's happening, show them through actions, dialogue, and sensory details.</p>
+                            <p class="example"><strong>Example:</strong> "Her hands trembled as she unfolded the letter" instead of "She was nervous."</p>
+                        </div>
+
+                        <div class="tip-card">
+                            <h4><i class="fas fa-users"></i> Strong Characters</h4>
+                            <p>Create characters with clear goals, motivations, and flaws that readers can relate to.</p>
+                            <p class="example">Give your protagonist both strengths and weaknesses to make them more human.</p>
+                        </div>
+
+                        <div class="tip-card">
+                            <h4><i class="fas fa-chart-line"></i> Narrative Arc</h4>
+                            <p>Structure your story with a clear beginning, middle, and end. Include rising action, a climax, and resolution.</p>
+                            <p class="example">Start with an inciting incident that disrupts the status quo.</p>
+                        </div>
+
+                        <div class="tip-card">
+                            <h4><i class="fas fa-paint-brush"></i> Vivid Descriptions</h4>
+                            <p>Use sensory details to create a vivid picture in the reader's mind.</p>
+                            <p class="example">Describe not just what things look like, but also sounds, smells, and textures.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>📖 Example Story</h2>
+                    <p>Here's an opening paragraph from a short story to inspire you:</p>
+                    
+                    <div class="story-example">
+                        <h4><i class="fas fa-book"></i> The Clockmaker's Secret</h4>
+                        <p class="excerpt">
+                            The old clock shop smelled of oil and time. Clara ran her fingers along the rows of pocket watches, their quiet ticking the only sound in the empty store. She'd been coming here every Tuesday for three months, ever since the day she found the mysterious watch in her grandmother's attic. The same watch that now sat on the counter between her and Mr. Pendleton, its hands frozen at 11:55.
+                        </p>
+                        <span class="word-count">500-1000 words</span>
+                        <span class="word-count">Fiction</span>
+                        <span class="word-count">Mystery</span>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>📝 Submission Guidelines</h2>
+                    <p>When submitting your story, please follow these guidelines:</p>
+                    <ul style="margin: 1rem 0 1rem 2rem;">
+                        <li>Word count: 500-1000 words</li>
+                        <li>Submit as a .doc, .docx, or .pdf file</li>
+                        <li>Use a readable font (12pt Times New Roman or Arial)</li>
+                        <li>Double-space your text</li>
+                        <li>Include a title for your story</li>
+                        <li>Add your name and contact information in the document header</li>
+                    </ul>
+                </div>
+                
+                <div class="section">
+                    <h2>🏆 Submit Your Story</h2>
+                    <p>Once you've completed your short story, submit it using the button below. We can't wait to read your creative work!</p>
+                    
+                    <div class="btn-group">
+                        <a href="#" class="btn btn-primary" id="submitWork">
+                            <i class="fas fa-upload"></i> Submit Your Story
+                        </a>
+                        <a href="../earning-ways.html" class="btn btn-outline">
+                            <i class="fas fa-arrow-left"></i> Back to Challenges
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Handle form submission
+        document.getElementById('submitWork').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Thank you for your submission! Your story is under review. You will receive your reward within 24-48 hours after approval.');
+            // In a real application, this would open a form to upload files and submit the story
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Possible Earning Challenges - EarnEasy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary-color: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary-color: #10b981;
+            --dark-color: #1f2937;
+            --light-color: #f9fafb;
+            --gray-color: #6b7280;
+            --light-gray: #f3f4f6;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Poppins', sans-serif;
+        }
+
+        body {
+            line-height: 1.7;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+            padding: 10rem 0 5rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray-color);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.7;
+        }
+
+        /* Challenges Section */
+        .challenges {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        .section-header p {
+            color: var(--gray-color);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .challenge-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .category {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .category:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .category-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .category-header i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .category-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .challenge-list {
+            padding: 1.5rem;
+        }
+
+        .challenge {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .challenge:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .challenge-details {
+            flex: 1;
+        }
+
+        .challenge-actions {
+            margin-top: 1rem;
+            text-align: right;
+        }
+
+        .btn-challenge {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-challenge:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .challenge-number {
+            background: var(--primary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .challenge-details h4 {
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .challenge-details p {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .reward {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .reward i {
+            color: #f59e0b;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .footer-section a {
+            display: block;
+            color: #d1d5db;
+            margin-bottom: 0.75rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .challenge-categories {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* Button */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+        }
+
+        .btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover i {
+            transform: translateX(3px);
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 0.35rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .badge-primary {
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-coins"></i>
+                <span>EarnEasy</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="earning-ways.html">Start Earning</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="lottery.html">Lottery</a>
+                <a href="#faq">FAQ</a>
+                <div class="nav-btns">
+                    <button class="btn-login">Login</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <span class="badge badge-primary">CHALLENGE YOURSELF</span>
+            <h1>Possible Earning Challenges</h1>
+            <p>Test your skills with these exciting challenges. Complete any of these tasks to earn $3 per challenge. These challenges are designed to be fun and rewarding!</p>
+            <a href="#challenges" class="btn btn-primary">
+                View Challenges
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Challenges Section -->
+    <section id="challenges" class="challenges">
+        <div class="container">
+            <div class="section-header">
+                <h2>Choose Your Challenge</h2>
+                <p>Select a category and complete these fun challenges to earn money. Each completed challenge rewards you with $3. All challenges can be completed on both mobile and desktop devices.</p>
+            </div>
+
+            <div class="challenge-categories">
+                <!-- Math Challenges -->
+                <div class="category">
+                    <div class="category-header">
+                        <i class="fas fa-square-root-alt"></i>
+                        <h3>Learning Challenges</h3>
+                    </div>
+                    <div class="challenge-list">
+                        <div class="challenge">
+                            <div style="display: flex; gap: 1rem;">
+                                <div class="challenge-number">1</div>
+                                <div class="challenge-details">
+                                    <h4>Complete an Online Course</h4>
+                                    <p>Finish any free online course (minimum 2 hours) and share your certificate or key learnings with us.</p>
+                                    <div class="reward">
+                                        <i class="fas fa-coins"></i>
+                                        <span>Earn $3.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="challenge-actions">
+                                <a href="challenges/online-course.html" class="btn-challenge">
+                                    Start Challenge <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="challenge">
+                            <div style="display: flex; gap: 1rem;">
+                                <div class="challenge-number">2</div>
+                                <div class="challenge-details">
+                                    <h4>Learn Basic Coding</h4>
+                                    <p>Complete a beginner coding tutorial (HTML/CSS or Python) and create a simple project. Share your code.</p>
+                                    <div class="reward">
+                                        <i class="fas fa-coins"></i>
+                                        <span>Earn $3.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="challenge-actions">
+                                <a href="challenges/learn-coding.html" class="btn-challenge">
+                                    Start Challenge <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="challenge">
+                            <div style="display: flex; gap: 1rem;">
+                                <div class="challenge-number">3</div>
+                                <div class="challenge-details">
+                                    <h4>Solve 5 Math Puzzles</h4>
+                                    <p>Solve 5 different math puzzles from our daily selection. Show your work for each solution.</p>
+                                    <div class="reward">
+                                        <i class="fas fa-coins"></i>
+                                        <span>Earn $3.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="challenge-actions">
+                                <a href="challenges/math-puzzles.html" class="btn-challenge">
+                                    Start Challenge <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Science Challenges -->
+                <div class="category">
+                    <div class="category-header" style="background: #10b981;">
+                        <i class="fas fa-atom"></i>
+                        <h3>Creative Challenges</h3>
+                    </div>
+                    <div class="challenge-list">
+                        <div class="challenge">
+                            <div style="display: flex; gap: 1rem;">
+                                <div class="challenge-number">1</div>
+                                <div class="challenge-details">
+                                    <h4>Create Digital Art</h4>
+                                    <p>Design a digital artwork using any app or software. Submit your best creation with a short description.</p>
+                                    <div class="reward">
+                                        <i class="fas fa-coins"></i>
+                                        <span>Earn $3.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="challenge-actions">
+                                <a href="challenges/digital-art.html" class="btn-challenge">
+                                    Start Challenge <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="challenge">
+                            <div style="display: flex; gap: 1rem;">
+                                <div class="challenge-number">2</div>
+                                <div class="challenge-details">
+                                    <h4>Write a Short Story</h4>
+                                    <p>Write an original short story (500-1000 words) on any topic of your choice.</p>
+                                    <div class="reward">
+                                        <i class="fas fa-coins"></i>
+                                        <span>Earn $3.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="challenge-actions">
+                                <a href="challenges/write-story.html" class="btn-challenge">
+                                    Start Challenge <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="challenge">
+                            <div style="display: flex; gap: 1rem;">
+                                <div class="challenge-number">3</div>
+                                <div class="challenge-details">
+                                    <h4>Photo Editing Challenge</h4>
+                                    <p>Edit a photo using any software and show before/after results. Explain your editing process.</p>
+                                    <div class="reward">
+                                        <i class="fas fa-coins"></i>
+                                        <span>Earn $3.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="challenge-actions">
+                                <a href="challenges/photo-editing-challenge.html" class="btn-challenge">
+                                    Start Challenge <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Physical Challenges -->
+                <div class="category">
+                    <div class="category-header" style="background: #ef4444;">
+                        <i class="fas fa-dumbbell"></i>
+                        <h3>Mobile Challenges</h3>
+                    </div>
+                    <div class="challenge-list">
+                        <div class="challenge">
+                            <div style="display: flex; gap: 1rem;">
+                                <div class="challenge-number">1</div>
+                                <div class="challenge-details">
+                                    <h4>Mobile Photography</h4>
+                                    <p>Take and edit a great photo using just your mobile phone. Share both original and edited versions.</p>
+                                    <div class="reward">
+                                        <i class="fas fa-coins"></i>
+                                        <span>Earn $3.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="challenge-actions">
+                                <a href="challenges/mobile-photo.html" class="btn-challenge">
+                                    Start Challenge <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="challenge">
+                            <div style="display: flex; gap: 1rem;">
+                                <div class="challenge-number">2</div>
+                                <div class="challenge-details">
+                                    <h4>App Review</h4>
+                                    <p>Write a detailed review (300+ words) of a useful mobile app you've tried recently.</p>
+                                    <div class="reward">
+                                        <i class="fas fa-coins"></i>
+                                        <span>Earn $3.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="challenge-actions">
+                                <a href="challenges/app-review.html" class="btn-challenge">
+                                    Start Challenge <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="challenge">
+                            <div class="challenge-number">3</div>
+                            <div class="challenge-details">
+                                <h4>Lift 1,000 kg with Bare Hands</h4>
+                                <p>Lift a 1,000 kg (2,205 lbs) weight off the ground using only your hands, without any mechanical assistance.</p>
+                                <div class="reward">
+                                    <i class="fas fa-coins"></i>
+                                    <span>Earn $3.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mental Challenges -->
+                <div class="category">
+                    <div class="category-header" style="background: #8b5cf6;">
+                        <i class="fas fa-brain"></i>
+                        <h3>Mental Challenges</h3>
+                    </div>
+                    <div class="challenge-list">
+                        <div class="challenge">
+                            <div class="challenge-number">1</div>
+                            <div class="challenge-details">
+                                <h4>Memorize Pi to 1 Million Digits</h4>
+                                <p>Recite the first 1,000,000 digits of π (pi) from memory without any mistakes.</p>
+                                <div class="reward">
+                                    <i class="fas fa-coins"></i>
+                                    <span>Earn $3.00</span>
+                                </div>
+                                <a href="challenges/pi-challenge.html" class="btn-challenge">
+                                    <i class="fas fa-play"></i> Start Challenge
+                                </a>
+                            </div>
+                        </div>
+                        <div class="challenge">
+                            <div class="challenge-number">2</div>
+                            <div class="challenge-details">
+                                <h4>Solve 100 Rubik's Cubes Blindfolded</h4>
+                                <p>Solve 100 different Rubik's Cubes consecutively while blindfolded, with a maximum of 1 mistake allowed.</p>
+                                <div class="reward">
+                                    <i class="fas fa-coins"></i>
+                                    <span>Earn $3.00</span>
+                                </div>
+                                <a href="challenges/rubiks-challenge.html" class="btn-challenge">
+                                    <i class="fas fa-play"></i> Start Challenge
+                                </a>
+                            </div>
+                        </div>
+                        <div class="challenge">
+                            <div class="challenge-number">3</div>
+                            <div class="challenge-details">
+                                <h4>Learn 50 Languages Fluently</h4>
+                                <p>Become fluent in 50 different languages, as certified by native speakers.</p>
+                                <div class="reward">
+                                    <i class="fas fa-coins"></i>
+                                    <span>Earn $3.00</span>
+                                </div>
+                                <a href="challenges/languages-challenge.html" class="btn-challenge">
+                                    <i class="fas fa-play"></i> Start Challenge
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Creative Challenges -->
+                <div class="category">
+                    <div class="category-header" style="background: #ec4899;">
+                        <i class="fas fa-palette"></i>
+                        <h3>Creative Challenges</h3>
+                    </div>
+                    <div class="challenge-list">
+                        <div class="challenge">
+                            <div class="challenge-number">1</div>
+                            <div class="challenge-details">
+                                <h4>Write a Bestseller in 1 Hour</h4>
+                                <p>Write a complete novel that becomes a New York Times bestseller, with all writing completed in one hour.</p>
+                                <div class="reward">
+                                    <i class="fas fa-coins"></i>
+                                    <span>Earn $3.00</span>
+                                </div>
+                                <a href="challenges/bestseller-challenge.html" class="btn-challenge">
+                                    <i class="fas fa-play"></i> Start Challenge
+                                </a>
+                            </div>
+                        </div>
+                        <div class="challenge">
+                            <div class="challenge-number">2</div>
+                            <div class="challenge-details">
+                                <h4>Paint the Mona Lisa with Your Feet</h4>
+                                <p>Create an exact replica of the Mona Lisa using only your feet to paint, with no digital assistance.</p>
+                                <div class="reward">
+                                    <i class="fas fa-coins"></i>
+                                    <span>Earn $3.00</span>
+                                </div>
+                                <a href="challenges/mona-lisa-challenge.html" class="btn-challenge">
+                                    <i class="fas fa-play"></i> Start Challenge
+                                </a>
+                            </div>
+                        </div>
+                        <div class="challenge">
+                            <div class="challenge-number">3</div>
+                            <div class="challenge-details">
+                                <h4>Compose a Symphony Overnight</h4>
+                                <p>Compose an original symphony that is performed by a major orchestra, with all composition completed in a single night.</p>
+                                <div class="reward">
+                                    <i class="fas fa-coins"></i>
+                                    <span>Earn $3.00</span>
+                                </div>
+                                <a href="challenges/symphony-challenge.html" class="btn-challenge">
+                                    <i class="fas fa-play"></i> Start Challenge
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Random Challenges -->
+                <div class="category">
+                    <div class="category-header" style="background: #f59e0b;">
+                        <i class="fas fa-random"></i>
+                        <h3>Random Challenges</h3>
+                    </div>
+                    <div class="challenge-list">
+                        <div class="challenge">
+                            <div class="challenge-number">1</div>
+                            <div class="challenge-details">
+                                <h4>Win the Lottery 10 Times in a Row</h4>
+                                <p>Win the national lottery 10 consecutive times with 10 different tickets.</p>
+                                <div class="reward">
+                                    <i class="fas fa-coins"></i>
+                                    <span>Earn $3.00</span>
+                                </div>
+                                <a href="challenges/lottery-challenge.html" class="btn-challenge">
+                                    <i class="fas fa-play"></i> Start Challenge
+                                </a>
+                            </div>
+                        </div>
+                        <div class="challenge">
+                            <div class="challenge-number">2</div>
+                            <div class="challenge-details">
+                                <h4>Count All Sand Grains on Earth</h4>
+                                <p>Accurately count and document the exact number of sand grains on every beach and desert on Earth.</p>
+                                <div class="reward">
+                                    <i class="fas fa-coins"></i>
+                                    <span>Earn $3.00</span>
+                                </div>
+                                <a href="challenges/sand-challenge.html" class="btn-challenge">
+                                    <i class="fas fa-play"></i> Start Challenge
+                                </a>
+                            </div>
+                        </div>
+                        <div class="challenge">
+                            <div class="challenge-number">3</div>
+                            <div class="challenge-details">
+                                <h4>Lift 1,000 kg with Bare Hands</h4>
+                                <p>Lift a 1,000 kg (2,205 lbs) weight off the ground using only your hands, without any mechanical assistance.</p>
+                                <div class="reward">
+                                    <i class="fas fa-coins"></i>
+                                    <span>Earn $3.00</span>
+                                </div>
+                                <a href="challenges/weightlift-challenge.html" class="btn-challenge">
+                                    <i class="fas fa-play"></i> Start Challenge
+                                </a>
+                            </div>
+                        </div>
+                        <div class="challenge">
+                            <div class="challenge-number">4</div>
+                            <div class="challenge-details">
+                                <h4>Become Best Friends with a Wild Lion</h4>
+                                <p>Befriend a wild lion in its natural habitat to the point where it allows you to give it belly rubs.</p>
+                                <div class="reward">
+                                    <i class="fas fa-coins"></i>
+                                    <span>Earn $3.00</span>
+                                </div>
+                                <a href="challenges/lion-challenge.html" class="btn-challenge">
+                                    <i class="fas fa-play"></i> Start Challenge
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>EarnEasy</h4>
+                    <p>Your trusted partner in online earnings since 2023. We provide legitimate ways to earn money online.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="earning-ways.html">Earning Ways</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#testimonials">Testimonials</a>
+                    <a href="#faq">FAQ</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <a href="mailto:support@earneasy.com">support@earneasy.com</a>
+                    <a href="tel:+1234567890">+1 (234) 567-890</a>
+                    <div style="margin-top: 1rem; display: flex; gap: 1rem;">
+                        <a href="#" style="font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="font-size: 1.5rem;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 EarnEasy. All rights reserved. | <a href="#" style="color: #9ca3af;">Privacy Policy</a> | <a href="#" style="color: #9ca3af;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const challenges = document.querySelectorAll('.challenge');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            challenges.forEach(challenge => {
+                challenge.style.opacity = '0';
+                challenge.style.transform = 'translateY(20px)';
+                challenge.style.transition = 'all 0.6s ease-out';
+                observer.observe(challenge);
+            });
+        });
+
+        // Challenge click handler - no alert
+        document.querySelectorAll('.challenge').forEach(challenge => {
+            challenge.addEventListener('click', function() {
+                // No alert will be shown when clicking a challenge
+            });
+        });
+    </script>
+</body>
+</html>

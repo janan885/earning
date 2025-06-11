@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Count All Sand Grains on Earth - EarnEasy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #f59e0b;
+            --primary-light: #fbbf24;
+            --primary-dark: #d97706;
+            --secondary-color: #ec4899;
+            --dark-color: #1f2937;
+            --light-color: #f9fafb;
+            --gray-color: #6b7280;
+            --light-gray: #f3f4f6;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Poppins', sans-serif;
+        }
+
+        body {
+            line-height: 1.7;
+            color: var(--dark-color);
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .challenge-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .challenge-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .challenge-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .reward-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 1rem;
+            backdrop-filter: blur(5px);
+            font-size: 1.1rem;
+        }
+
+        .challenge-content {
+            padding: 2rem;
+        }
+
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section h2 i {
+            color: var(--primary-light);
+        }
+
+        p, ul, ol {
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+            line-height: 1.8;
+        }
+
+        ul, ol {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn i {
+            margin-right: 0.5rem;
+        }
+
+        .challenge-image {
+            width: 100%;
+            max-width: 600px;
+            margin: 2rem auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .challenge-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .warning-box {
+            background: #f8fafc;
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        .warning-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .submit-section {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 2rem;
+            border: 2px dashed #e2e8f0;
+        }
+
+        .submit-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .submit-instructions {
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+            color: var(--gray-color);
+        }
+
+        .fun-facts {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+        }
+
+        .fun-facts h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .challenge-header h1 {
+                font-size: 1.6rem;
+            }
+            
+            .challenge-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="challenge-card">
+            <div class="challenge-header">
+                <h1>Count All Sand Grains on Earth</h1>
+                <p>A challenge of astronomical proportions</p>
+                <div class="reward-badge">
+                    <i class="fas fa-hourglass-half"></i> Earn $3.00
+                </div>
+            </div>
+            
+            <div class="challenge-content">
+                <div class="section">
+                    <h2><i class="fas fa-info-circle"></i> Challenge Description</h2>
+                    <p>Accurately count and document the exact number of sand grains on every beach and desert on Earth. This challenge will test your patience, attention to detail, and dedication to the most granular level imaginable.</p>
+                    
+                    <div class="challenge-image">
+                        <img src="https://images.unsplash.com/photo-1509316785289-25f6772940d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1476&q=80" alt="Sand Grains Challenge">
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2><i class="fas fa-tasks"></i> Challenge Requirements</h2>
+                    <ul>
+                        <li>Count every single sand grain on every beach and desert on Earth</li>
+                        <li>Document your counting method for verification</li>
+                        <li>Provide a detailed map showing the location of each counted grain</li>
+                        <li>Account for new sand formations and erosion during the counting process</li>
+                        <li>Complete the count within a human lifetime (for reference, scientists estimate there are about 7.5 x 10^18 grains of sand on Earth's beaches alone)</li>
+                    </ul>
+                </div>
+
+                <div class="fun-facts">
+                    <h3><i class="fas fa-star"></i> Fun Facts About Sand</h3>
+                    <ul>
+                        <li>There are more stars in the observable universe than grains of sand on all Earth's beaches (about 10^22 stars vs 10^18 grains)</li>
+                        <li>Sand is the second most used natural resource after water</li>
+                        <li>The average grain of sand is about 0.5mm in diameter</li>
+                        <li>Deserts cover about 20% of Earth's land surface</li>
+                    </ul>
+                </div>
+
+                <div class="warning-box">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Important Notice</h3>
+                    <p>This challenge is meant to be humorous and highlight the concept of extremely large numbers. The actual counting of all sand grains on Earth is physically impossible due to the sheer number of grains and the dynamic nature of sand formations. The reward is set at $3.00 because we're confident no one will ever complete this challenge.</p>
+                </div>
+
+                <div class="section">
+                    <h2><i class="fas fa-lightbulb"></i> Alternative Challenges</h2>
+                    <p>Since counting all sand grains is impossible, here are some more achievable challenges you might enjoy:</p>
+                    <ul>
+                        <li>Count the grains in a small vial of sand (about 100,000 grains per liter)</li>
+                        <li>Estimate the number of sandcastles you could build with the sand on your local beach</li>
+                        <li>Learn about sand composition and identify different types of sand</li>
+                        <li>Create a sand art project and share it online</li>
+                    </ul>
+                </div>
+
+                <div class="submit-section">
+                    <h3>Ready to Submit Your Count?</h3>
+                    <p class="submit-instructions">If you've somehow managed to count all the sand grains on Earth, upload your documentation below. Our team of geologists and mathematicians will review your submission.</p>
+                    <button id="submitWork" class="btn">
+                        <i class="fas fa-upload"></i> Submit Your Count
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Handle form submission
+        document.getElementById('submitWork').addEventListener('click', function(e) {
+            e.preventDefault();
+            // In a real application, this would open a form to upload documentation
+            alert('Thank you for your submission! If you\'ve actually counted all the sand grains on Earth, you\'ve just accomplished the impossible. Our team will be in touch after they finish picking their jaws up off the floor.');
+        });
+    </script>
+</body>
+</html>

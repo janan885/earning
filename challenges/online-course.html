@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete an Online Course - EarnEasy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary-color: #10b981;
+            --dark-color: #1f2937;
+            --light-color: #f9fafb;
+            --gray-color: #6b7280;
+            --light-gray: #f3f4f6;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Poppins', sans-serif;
+        }
+
+        body {
+            line-height: 1.7;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+            padding: 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .challenge-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .challenge-header h1 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .challenge-content {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: var(--light-gray);
+            border-radius: 8px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-back {
+            background: var(--gray-color);
+            margin-right: 1rem;
+        }
+
+        .btn-submit {
+            background: var(--secondary-color);
+        }
+
+        .btn-start {
+            background: var(--primary-color);
+            margin-top: 1rem;
+            display: inline-block;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .challenge-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .challenge-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+                margin: 1rem;
+            }
+            
+            .challenge-content {
+                padding: 1rem;
+            }
+            
+            .btn {
+                width: 100%;
+                margin: 0.5rem 0;
+            }
+            
+            .btn-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="challenge-header">
+            <h1>Complete an Online Course</h1>
+            <p>Earn $3.00 upon successful completion</p>
+        </div>
+        
+        <div class="challenge-content">
+            <div class="challenge-card">
+                <h3>📚 Challenge Description</h3>
+                <p>Complete any free online course (minimum 2 hours) and share your certificate or key learnings with us.</p>
+            </div>
+            
+            <div class="challenge-card">
+                <h3>📝 Instructions</h3>
+                <ol>
+                    <li>Choose any free online course from platforms like Coursera, edX, Khan Academy, or YouTube</li>
+                    <li>Complete all required modules (minimum 2 hours of content)</li>
+                    <li>Obtain your certificate of completion or prepare a summary of what you learned</li>
+                    <li>Write a short paragraph (100-200 words) about your experience and key takeaways</li>
+                </ol>
+            </div>
+            
+            <div class="challenge-card">
+                <h3>🏆 Submission Guidelines</h3>
+                <ul>
+                    <li>Upload your certificate or learning summary below</li>
+                    <li>Include your written reflection about the course</li>
+                    <li>Your submission will be reviewed within 24-48 hours</li>
+                    <li>You'll receive your $3.00 reward via your preferred payment method upon approval</li>
+                </ul>
+            </div>
+            
+            <div class="challenge-card">
+                <h3>📤 Submit Your Work</h3>
+                <form id="challengeForm">
+                    <div style="margin-bottom: 1rem;">
+                        <label for="certificate" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Upload Certificate/Summary (PDF, JPG, or PNG):</label>
+                        <input type="file" id="certificate" required style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label for="reflection" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Your Reflection (100-200 words):</label>
+                        <textarea id="reflection" rows="6" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; font-family: inherit;"></textarea>
+                    </div>
+                    <div class="btn-container">
+                        <a href="../earning-ways.html" class="btn btn-back">
+                            <i class="fas fa-arrow-left"></i> Back to Challenges
+                        </a>
+                        <button type="submit" class="btn btn-submit">
+                            Submit Your Work <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Handle form submission
+        document.getElementById('challengeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your submission! Your work is under review. You will receive your reward within 24-48 hours after approval.');
+            // In a real application, you would upload the files to a server here
+            // and process the form data
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become Best Friends with a Wild Lion - EarnEasy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #f59e0b;
+            --primary-light: #fbbf24;
+            --primary-dark: #d97706;
+            --secondary-color: #ec4899;
+            --dark-color: #1f2937;
+            --light-color: #f9fafb;
+            --gray-color: #6b7280;
+            --light-gray: #f3f4f6;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease-in-out;
+        }
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Poppins', sans-serif;
+        }
+
+        body {
+            line-height: 1.7;
+            color: var(--dark-color);
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .challenge-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .challenge-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .challenge-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .reward-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 1rem;
+            backdrop-filter: blur(5px);
+            font-size: 1.1rem;
+        }
+
+        .challenge-content {
+            padding: 2rem;
+        }
+
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section h2 i {
+            color: var(--primary-light);
+        }
+
+        p, ul, ol {
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+            line-height: 1.8;
+        }
+
+        ul, ol {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn i {
+            margin-right: 0.5rem;
+        }
+
+        .challenge-image {
+            width: 100%;
+            max-width: 600px;
+            margin: 2rem auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .challenge-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .warning-box {
+            background: #f8fafc;
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        .warning-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .submit-section {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 2rem;
+            border: 2px dashed #e2e8f0;
+        }
+
+        .submit-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .submit-instructions {
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+            color: var(--gray-color);
+        }
+
+        .safety-tips {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+        }
+
+        .safety-tips h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .challenge-header h1 {
+                font-size: 1.6rem;
+            }
+            
+            .challenge-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="challenge-card">
+            <div class="challenge-header">
+                <h1>Become Best Friends with a Wild Lion</h1>
+                <p>Form an unbreakable bond with the king of the jungle</p>
+                <div class="reward-badge">
+                    <i class="fas fa-paw"></i> Earn $3.00
+                </div>
+            </div>
+            
+            <div class="challenge-content">
+                <div class="section">
+                    <h2><i class="fas fa-info-circle"></i> Challenge Description</h2>
+                    <p>Befriend a wild lion in its natural habitat to the point where it allows you to give it belly rubs. This challenge requires building trust with one of nature's most powerful predators.</p>
+                    
+                    <div class="challenge-image">
+                        <img src="https://images.unsplash.com/photo-1551963831-b3b1ca479c82?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Lion Friendship Challenge">
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2><i class="fas fa-tasks"></i> Challenge Requirements</h2>
+                    <ul>
+                        <li>Must be a wild lion in its natural habitat (no captive or tamed lions)</li>
+                        <li>Must demonstrate the lion's voluntary approach and comfort with your presence</li>
+                        <li>Must show the lion rolling over and allowing belly rubs</li>
+                        <li>Video evidence must be continuous and clearly show the interaction</li>
+                        <li>No sedatives or other substances may be used</li>
+                        <li>Must be at least 10 minutes of continuous footage</li>
+                    </ul>
+                </div>
+
+                <div class="warning-box">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Important Warning</h3>
+                    <p>This challenge is EXTREMELY DANGEROUS and should not be attempted. Wild lions are powerful predators that can easily kill or seriously injure humans. Even trained professionals rarely attempt close contact with wild lions. This challenge is listed as a joke to highlight the dangers of interacting with wild animals.</p>
+                </div>
+
+                <div class="safety-tips">
+                    <h3><i class="fas fa-shield-alt"></i> If You're Still Curious About Lions</h3>
+                    <p>Instead of approaching wild lions, consider these safer alternatives:</p>
+                    <ul>
+                        <li>Visit a reputable wildlife sanctuary that offers guided tours</li>
+                        <li>Support lion conservation efforts from a safe distance</li>
+                        <li>Watch documentaries about lion behavior and conservation</li>
+                        <li>Volunteer with organizations that protect lion habitats</li>
+                    </ul>
+                    
+                    <h3><i class="fas fa-lion"></i> Lion Facts</h3>
+                    <ul>
+                        <li>An adult male lion can weigh up to 550 lbs (250 kg)</li>
+                        <li>Lions can run up to 50 mph (80 km/h) in short bursts</li>
+                        <li>A lion's roar can be heard up to 5 miles (8 km) away</li>
+                        <li>Lions spend about 20 hours a day resting</li>
+                    </ul>
+                </div>
+
+                <div class="submit-section">
+                    <h3>Important Notice</h3>
+                    <p class="submit-instructions">We strongly advise against attempting this challenge. However, if you somehow manage to befriend a wild lion and live to tell the tale, you can submit your evidence below. Please note that we cannot be held responsible for any injuries or consequences resulting from this challenge.</p>
+                    <button id="submitWork" class="btn">
+                        <i class="fas fa-exclamation-triangle"></i> I Understand the Risks
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Handle form submission
+        document.getElementById('submitWork').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('We appreciate your enthusiasm, but we must reiterate that this challenge is extremely dangerous. Instead, we encourage you to support lion conservation efforts and observe these magnificent animals from a safe distance.');
+        });
+    </script>
+</body>
+</html>

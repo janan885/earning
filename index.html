@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Earn money online by completing simple tasks, surveys, and watching videos. Join thousands of users making money from home.">
+    <meta name="keywords" content="earn money online, make money, online surveys, paid tasks, work from home">
+    <title>EarnEasy - Professional Online Earning Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary-color: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary-color: #10b981;
+            --dark-color: #1f2937;
+            --light-color: #f9fafb;
+            --gray-color: #6b7280;
+            --light-gray: #f3f4f6;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            line-height: 1.7;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+
+        :root {
+            --primary-color: #4a6bff;
+            --secondary-color: #f8f9fa;
+            --text-color: #333;
+            --light-text: #6c757d;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f5f7ff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            padding: 0.5rem 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .logo i {
+            margin-right: 0.5rem;
+            font-size: 2rem;
+        }
+        
+        .logo span {
+            background: linear-gradient(90deg, var(--primary-color), #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            position: relative;
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-btns {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-left: 2rem;
+        }
+
+        .btn-login {
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-signup {
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-login:hover {
+            background: rgba(79, 70, 229, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn-signup:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10rem 0 6rem;
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 70%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, rgba(99, 102, 241, 0) 70%);
+            z-index: 0;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            position: relative;
+            z-index: 1;
+            padding: 2rem 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            color: var(--dark-color);
+            font-weight: 800;
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray-color);
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+            max-width: 90%;
+            font-size: 1.25rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            align-items: center;
+        }
+
+        .btn-primary {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-primary i {
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-primary:hover i {
+            transform: translateX(3px);
+        }
+
+        .btn-watch {
+            display: inline-flex;
+            align-items: center;
+            color: var(--dark-color);
+            font-weight: 600;
+            margin-left: 1rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-watch i {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            margin-right: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            color: var(--primary-color);
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .btn-watch:hover {
+            color: var(--primary-color);
+        }
+
+        .btn-watch:hover i {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-image {
+            position: relative;
+            z-index: 1;
+            margin-left: 2rem;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            border: 15px solid white;
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            border: 2px dashed var(--primary-color);
+            border-radius: 30px;
+            z-index: 0;
+            opacity: 0.5;
+        }
+
+        .hero-image:hover img {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 4rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: rgba(79, 70, 229, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.2rem;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            transition: var(--transition);
+        }
+
+        .stat-item:hover .stat-icon {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .stat-text h3 {
+            font-size: 2rem;
+            margin: 0;
+            line-height: 1;
+            color: var(--dark-color);
+            font-weight: 700;
+        }
+
+        .stat-text p {
+            margin: 0.5rem 0 0;
+            font-size: 1rem;
+            color: var(--gray-color);
+            font-weight: 500;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 8rem 0;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .features::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='20' viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M21.184 20c.357-.13.72-.264 1.088-.402l1.768-.661C33.64 15.347 39.647 14 50 14c10.271 0 15.362 1.222 24.629 4.928.955.383 1.869.74 2.75 1.072h6.225c-2.51-.73-5.139-1.691-8.233-2.928C65.888 13.278 60.562 12 50 12c-10.626 0-16.855 1.397-26.66 5.238l-.29.118c-1.083.437-2.14.888-3.166 1.348C13.743 22.616 8.942 25.5 0 25.5v-3c8.648 0 13.5-2.5 20.5-5.5 1.05-.45 2.16-.88 3.3-1.3 1.2-.44 2.4-.85 3.6-1.2.4-.12.8-.22 1.2-.3.4-.08.8-.15 1.2-.2.4-.05.8-.1 1.2-.1 1.1-.1 2.2-.1 3.3 0 .4 0 .8.05 1.2.1.4.05.8.1 1.2.2.4.1.8.2 1.2.3 1.2.35 2.4.75 3.6 1.2 1.14.42 2.25.85 3.3 1.3 7 3 11.852 5.5 20.5 5.5v3c-8.942 0-13.743-2.884-20.916-6.046-1.026-.46-2.083-.91-3.166-1.348l-.29-.118C66.855 13.397 60.626 12 50 12c-10.562 0-15.888 1.278-29.541 5.071-1.027.36-2.013.723-2.96 1.09C16.362 15.222 11.27 14 1 14v3c10.353 0 16.36 1.347 25.96 4.937l1.768.661c.368.138.73.272 1.088.402H21.184z' fill='%23eef2ff' fill-opacity='0.4' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.8;
+            z-index: 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header .badge {
+            margin-bottom: 1rem;
+            display: inline-block;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            position: relative;
+            display: inline-block;
+            color: var(--dark-color);
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--gray-color);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin: 0 auto;
+            font-size: 1.2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            position: relative;
+            z-index: 1;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), #7c3aed);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border-color: rgba(79, 70, 229, 0.2);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            background: rgba(79, 70, 229, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.8rem;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon {
+            background: var(--primary-color);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.2rem;
+            color: var(--dark-color);
+            transition: var(--transition);
+            font-weight: 700;
+        }
+
+        .feature-card:hover h3 {
+            color: var(--primary-color);
+        }
+
+        .feature-card p {
+            color: var(--gray-color);
+            margin-bottom: 1.8rem;
+            line-height: 1.7;
+            font-size: 1.05rem;
+            flex-grow: 1;
+        }
+
+        .feature-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--primary-color);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.05rem;
+        }
+
+        .feature-link i {
+            margin-left: 0.5rem;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .feature-link:hover {
+            color: var(--primary-dark);
+        }
+
+        .feature-link:hover i {
+            transform: translateX(5px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            padding: 0.5rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Withdraw Section */
+        .withdraw-section {
+            padding: 5rem 2rem;
+            background: var(--secondary-color);
+            text-align: center;
+        }
+
+        .withdraw-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-color);
+        }
+
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .payment-method {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .payment-method:hover {
+            transform: translateY(-5px);
+        }
+
+        .payment-method img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 4rem 2rem 1rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-section h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        .footer-section a {
+            display: block;
+            color: #ecf0f1;
+            margin-bottom: 0.8rem;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-section p {
+            margin-bottom: 1rem;
+            color: #bdc3c7;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 6rem;
+            }
+            
+            .hero-content {
+                margin-bottom: 3rem;
+            }
+            
+            .earn-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .card {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .payment-methods {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .payment-method {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card, .payment-method {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .card:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        /* Cookie Banner */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #2c3e50;
+            color: white;
+            padding: 1rem;
+            z-index: 1000;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .cookie-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .cookie-banner p {
+            margin: 0;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .cookie-banner button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .cookie-banner button:hover {
+            background: #3a5bd9;
+        }
+
+        /* Withdraw Section */
+        .withdraw-section {
+            padding: 8rem 0;
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .withdraw-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='20' viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M21.184 20c.357-.13.72-.264 1.088-.402l1.768-.661C33.64 15.347 39.647 14 50 14c10.271 0 15.362 1.222 24.629 4.928.955.383 1.869.74 2.75 1.072h6.225c-2.51-.73-5.139-1.691-8.233-2.928C65.888 13.278 60.562 12 50 12c-10.626 0-16.855 1.397-26.66 5.238l-.29.118c-1.083.437-2.14.888-3.166 1.348C13.743 22.616 8.942 25.5 0 25.5v-3c8.648 0 13.5-2.5 20.5-5.5 1.05-.45 2.16-.88 3.3-1.3 1.2-.44 2.4-.85 3.6-1.2.4-.12.8-.22 1.2-.3.4-.08.8-.15 1.2-.2.4-.05.8-.1 1.2-.1 1.1-.1 2.2-.1 3.3 0 .4 0 .8.05 1.2.1.4.05.8.1 1.2.2.4.1.8.2 1.2.3 1.2.35 2.4.75 3.6 1.2 1.14.42 2.25.85 3.3 1.3 7 3 11.852 5.5 20.5 5.5v3c-8.942 0-13.743-2.884-20.916-6.046-1.026-.46-2.083-.91-3.166-1.348l-.29-.118C66.855 13.397 60.626 12 50 12c-10.562 0-15.888 1.278-29.541 5.071-1.027.36-2.013.723-2.96 1.09C16.362 15.222 11.27 14 1 14v3c10.353 0 16.36 1.347 25.96 4.937l1.768.661c.368.138.73.272 1.088.402H21.184z' fill='%234f46e5' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 1;
+            z-index: 0;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .payment-method {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .payment-method::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-color), #7c3aed);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .payment-method:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border-color: rgba(79, 70, 229, 0.2);
+        }
+
+        .payment-method:hover::before {
+            opacity: 1;
+        }
+
+        .payment-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 16px;
+            background: rgba(79, 70, 229, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.8rem;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            transition: var(--transition);
+        }
+
+        .payment-method:hover .payment-icon {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .payment-method h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+            transition: var(--transition);
+        }
+
+        .payment-method:hover h3 {
+            color: var(--primary-color);
+        }
+
+        .payment-method p {
+            color: var(--gray-color);
+            margin-bottom: 1.8rem;
+            line-height: 1.7;
+            flex-grow: 1;
+            font-size: 1.05rem;
+        }
+
+        .min-amount {
+            display: inline-block;
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: auto;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .payment-method:hover .min-amount {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-outline-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.8rem;
+            border-radius: 8px;
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Active link style */
+        .nav-links a.active {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#home" class="logo">
+                <i class="fas fa-coins"></i>
+                <span>EarnEasy</span>
+            </a>
+            <div class="nav-links">
+                <a href="#home" class="active">Home</a>
+                <a href="earning-ways.html">Start Earning</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="lottery.html">Lottery</a>
+                <a href="gg.html">Spin & Win</a>
+                <a href="daily-login-reward.html">Daily Login Reward</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="#faq">FAQ</a>
+                <div class="nav-btns">
+                    <button class="btn-login">Login</button>
+                    <button class="btn-signup">Get Started</button>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container" style="display: flex; align-items: center;">
+            <div class="hero-content">
+                <span class="badge badge-primary">🚀 Most Trusted Platform</span>
+                <h1>Turn Your Spare Time Into <span style="display: block;">Real Earnings</span></h1>
+                <p>Join over 2 million users who are already earning with EarnEasy. Complete simple tasks, take surveys, and watch videos to earn real money from anywhere, anytime.</p>
+                <div class="hero-btns">
+                    <button class="btn btn-primary">
+                        Start Earning Now
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <a href="#how-it-works" class="btn-watch">
+                        <i class="fas fa-play"></i>
+                        <span>See How It Works</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-text">
+                            <h3>2M+</h3>
+                            <p>Active Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-text">
+                            <h3>$10M+</h3>
+                            <p>Paid to Users</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Earn Money Online">
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge badge-primary">EASY EARNING</span>
+                <h2>Multiple Ways to Earn Money</h2>
+                <p>Choose from various earning methods that fit your schedule and preferences. Start earning with just a few clicks!</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3>Paid Surveys</h3>
+                    <p>Share your opinions and get rewarded for your feedback. Complete surveys on various topics and earn cash or gift cards.</p>
+                    <a href="#" class="feature-link">
+                        Start Earning
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h3>Watch Videos</h3>
+                    <p>Earn money by watching videos, ads, and content from top brands. Get paid for your screen time.</p>
+                    <a href="#" class="feature-link">
+                        Watch & Earn
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>App Testing</h3>
+                    <p>Test new apps and provide feedback to developers. Get paid for helping improve mobile applications.</p>
+                    <a href="#" class="feature-link">
+                        Test Apps
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <h3>Online Shopping</h3>
+                    <p>Earn cashback on your online purchases from thousands of stores. Save money while you shop.</p>
+                    <a href="#" class="feature-link">
+                        Shop Now
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Play Games</h3>
+                    <p>Have fun playing mobile games and earn rewards for your progress and achievements.</p>
+                    <a href="#" class="feature-link">
+                        Play & Earn
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>Refer Friends</h3>
+                    <p>Invite your friends and earn a commission on their earnings. The more friends you refer, the more you earn!</p>
+                    <a href="#" class="feature-link">
+                        Invite Now
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="withdraw" class="withdraw-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge badge-primary">FAST PAYOUTS</span>
+                <h2>Fast & Secure Withdrawals</h2>
+                <p>Get paid quickly with our multiple withdrawal options. Choose the method that works best for you.</p>
+            </div>
+            <div class="payment-methods">
+                <div class="payment-method" data-aos="fade-up" data-aos-delay="100">
+                    <div class="payment-icon">
+                        <i class="fab fa-paypal"></i>
+                    </div>
+                    <h3>PayPal</h3>
+                    <p>Withdraw your earnings directly to your PayPal account. Instant processing with no hidden fees.</p>
+                    <span class="min-amount">Min. $5.00</span>
+                    <button class="btn btn-secondary" style="margin-top: 1.5rem;">
+                        Withdraw to PayPal
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="payment-method" data-aos="fade-up" data-aos-delay="200">
+                    <div class="payment-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3>Bank Transfer</h3>
+                    <p>Direct bank transfer to your local bank account. Processed within 1-2 business days.</p>
+                    <span class="min-amount">Min. $20.00</span>
+                    <button class="btn btn-secondary" style="margin-top: 1.5rem;">
+                        Transfer to Bank
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="payment-method" data-aos="fade-up" data-aos-delay="300">
+                    <div class="payment-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3>Gift Cards</h3>
+                    <p>Redeem for popular gift cards from Amazon, Walmart, Steam, and many more top brands.</p>
+                    <span class="min-amount">Min. $1.00</span>
+                    <button class="btn btn-secondary" style="margin-top: 1.5rem;">
+                        Get Gift Card
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="text-center" style="margin-top: 4rem; position: relative; z-index: 1;">
+                <p style="color: var(--gray-color); margin-bottom: 1.5rem;">Need help with withdrawals?</p>
+                <a href="#" class="btn btn-outline-primary">
+                    <i class="fas fa-question-circle"></i>
+                    Visit Help Center
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>EarnEasy</h4>
+                <p>Your trusted partner in online earnings since 2023.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a>
+                <a href="#earn">Earn</a>
+                <a href="#withdraw">Withdraw</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <p>Email: support@earneasy.com</p>
+                <p>Phone: (123) 456-7890</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 EarnEasy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80, // Adjust for fixed header
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Login/Signup buttons functionality
+        const loginBtn = document.querySelector('.btn-login');
+        const signupBtn = document.querySelector('.btn-signup');
+        const getStartedBtn = document.querySelector('.btn-primary');
+
+        function showModal(type) {
+            // In a real application, this would show a modal
+            alert(`${type} functionality will be implemented soon!`);
+        }
+
+        if (loginBtn) {
+            loginBtn.addEventListener('click', () => showModal('Login'));
+        }
+
+        if (signupBtn) {
+            signupBtn.addEventListener('click', () => showModal('Sign Up'));
+        }
+
+        if (getStartedBtn) {
+            getStartedBtn.addEventListener('click', () => showModal('Get Started'));
+        }
+
+        // Add animation to cards on scroll
+        const animateOnScroll = () => {
+            const cards = document.querySelectorAll('.card, .payment-method');
+            
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (cardTop < windowHeight - 100) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        };
+
+        // Initial check for elements in viewport
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+
+        // Add active class to navigation links on scroll
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Add event listeners to all secondary buttons
+        const secondaryBtns = document.querySelectorAll('.btn-secondary');
+        secondaryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const cardTitle = btn.closest('.card').querySelector('h3').textContent;
+                alert(`You've selected: ${cardTitle}\nThis feature will be available soon!`);
+            });
+        });
+
+        // Simple counter animation for earnings (example)
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            if (!obj) return;
+            
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                obj.innerHTML = `$${value.toLocaleString()}+`;
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Initialize counter when it comes into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // In a real app, these would be actual user earnings
+                    animateValue('total-earnings', 0, 1245678, 2000);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const earningsElement = document.getElementById('total-earnings');
+        if (earningsElement) {
+            observer.observe(earningsElement);
+        }
+
+        // Add a simple cookie consent banner
+        function checkCookieConsent() {
+            if (!localStorage.getItem('cookieConsent')) {
+                const banner = document.createElement('div');
+                banner.className = 'cookie-banner';
+                banner.innerHTML = `
+                    <div class="cookie-content">
+                        <p>We use cookies to enhance your experience. By continuing to visit this site, you agree to our use of cookies.</p>
+                        <button id="accept-cookies">Accept</button>
+                    </div>
+                `;
+                document.body.appendChild(banner);
+                
+                document.getElementById('accept-cookies').addEventListener('click', () => {
+                    localStorage.setItem('cookieConsent', 'accepted');
+                    banner.style.display = 'none';
+                });
+            }
+        }
+
+        // Call the function when the page loads
+        window.addEventListener('load', checkCookieConsent);
+    </script>
+</body>
+</html>

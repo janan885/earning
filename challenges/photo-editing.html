@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Editing - EarnEasy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ec4899;
+            --primary-light: #f472b6;
+            --primary-dark: #db2777;
+            --secondary-color: #8b5cf6;
+            --dark-color: #1f2937;
+            --light-color: #f9fafb;
+            --gray-color: #6b7280;
+            --light-gray: #f3f4f6;
+            --white: #ffffff;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Poppins', sans-serif;
+        }
+
+        body {
+            line-height: 1.7;
+            color: var(--dark-color);
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .challenge-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .challenge-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .challenge-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .reward-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 1rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .challenge-content {
+            padding: 2rem;
+        }
+
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .steps {
+            list-style-type: none;
+            counter-reset: step-counter;
+        }
+
+        .steps li {
+            position: relative;
+            padding-left: 3.5rem;
+            margin-bottom: 1.5rem;
+            counter-increment: step-counter;
+            line-height: 1.6;
+        }
+
+        .steps li:before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: var(--primary-color);
+            color: white;
+            width: 2.2rem;
+            height: 2.2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.9rem 1.8rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(236, 72, 153, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(236, 72, 153, 0.3);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--light-gray);
+            transform: translateY(-2px);
+        }
+
+        .btn i {
+            font-size: 0.9em;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tip-card {
+            background: #fdf2f8;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--primary-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tip-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .before-after {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .image-compare {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .image-compare img {
+            width: 100%;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .image-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 0.5rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            box-shadow: var(--shadow);
+            border: 1px solid #fce7f3;
+            transition: var(--transition);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .tool-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tool-tag {
+            display: inline-block;
+            background: #fce7f3;
+            color: var(--primary-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .tool-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .tool-link:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        .tool-link i {
+            margin-left: 0.3rem;
+            font-size: 0.8em;
+            transition: var(--transition);
+        }
+
+        .tool-link:hover i {
+            transform: translateX(3px);
+        }
+
+        .editing-tips {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .tip-item {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid #fce7f3;
+            transition: var(--transition);
+        }
+
+        .tip-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .tip-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .challenge-header h1 {
+                font-size: 1.6rem;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+                padding: 1rem 1.5rem;
+            }
+
+            .before-after {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="challenge-card">
+            <div class="challenge-header">
+                <h1>Photo Editing Challenge</h1>
+                <p>Transform ordinary photos into extraordinary works of art</p>
+                <div class="reward-badge">
+                    <i class="fas fa-coins"></i> Earn $3.00
+                </div>
+            </div>
+            
+            <div class="challenge-content">
+                <div class="section">
+                    <h2>🎨 Challenge Description</h2>
+                    <p>Edit a photo using any photo editing software or app. Submit both the original and edited versions, along with a brief explanation of the changes you made and the tools you used.</p>
+                </div>
+                
+                <div class="section">
+                    <h2>✨ How to Complete</h2>
+                    <ul class="steps">
+                        <li><strong>Choose a photo</strong>: Select a high-quality image to edit</li>
+                        <li><strong>Make your edits</strong>: Use any photo editing tools to enhance the image</li>
+                        <li><strong>Be creative</strong>: Try different effects, filters, and adjustments</li>
+                        <li><strong>Save both versions</strong>: Keep the original and your edited version</li>
+                        <li><strong>Document your process</strong>: Note the changes you made</li>
+                        <li><strong>Submit your work</strong>: Upload both images with your explanation</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>📸 Before & After Examples</h2>
+                    <p>Here are some examples of photo edits to inspire you:</p>
+                    
+                    <div class="before-after">
+                        <div class="image-compare">
+                            <img src="https://source.unsplash.com/random/600x400?portrait-before" alt="Before editing">
+                            <div class="image-label">Before</div>
+                        </div>
+                        <div class="image-compare">
+                            <img src="https://source.unsplash.com/random/600x400?portrait-after" alt="After editing">
+                            <div class="image-label">After</div>
+                        </div>
+                    </div>
+
+                    <div class="before-after">
+                        <div class="image-compare">
+                            <img src="https://source.unsplash.com/random/600x400?landscape-before" alt="Before editing">
+                            <div class="image-label">Before</div>
+                        </div>
+                        <div class="image-compare">
+                            <img src="https://source.unsplash.com/random/600x400?landscape-after" alt="After editing">
+                            <div class="image-label">After</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>💡 Photo Editing Tips</h2>
+                    <div class="editing-tips">
+                        <div class="tip-item">
+                            <h4><i class="fas fa-sliders-h"></i> Basic Adjustments</h4>
+                            <p>Start with basic adjustments like exposure, contrast, highlights, and shadows. Small tweaks can make a big difference in the overall look of your photo.</p>
+                        </div>
+
+                        <div class="tip-item">
+                            <h4><i class="fas fa-crop-alt"></i> Crop & Straighten</h4>
+                            <p>Improve composition by cropping out distractions and straightening horizons. Use the rule of thirds for a more balanced image.</p>
+                        </div>
+
+                        <div class="tip-item">
+                            <h4><i class="fas fa-tint"></i> Color Correction</h4>
+                            <p>Adjust white balance to ensure colors look natural. Play with vibrance and saturation to make colors pop without overdoing it.</p>
+                        </div>
+
+                        <div class="tip-item">
+                            <h4><i class="fas fa-magic"></i> Selective Edits</h4>
+                            <p>Use tools like adjustment brushes or radial filters to make targeted edits to specific areas of your photo.</p>
+                        </div>
+
+                        <div class="tip-item">
+                            <h4><i class="fas fa-layer-group"></i> Layers & Masks</h4>
+                            <p>Work non-destructively by using layers and masks. This allows you to make changes without permanently altering the original image.</p>
+                        </div>
+
+                        <div class="tip-item">
+                            <h4><i class="fas fa-bolt"></i> Final Touches</h4>
+                            <p>Add sharpening and noise reduction as the final steps. Be careful not to over-sharpen, as it can create unwanted artifacts.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>💻 Recommended Tools</h2>
+                    <p>Here are some great photo editing tools you can use for this challenge:</p>
+                    
+                    <div class="tool-card">
+                        <h4><i class="fas fa-laptop"></i> Adobe Photoshop</h4>
+                        <p>The industry standard for professional photo editing with powerful tools for retouching, compositing, and more.</p>
+                        <span class="tool-tag">Paid</span>
+                        <span class="tool-tag">Windows & Mac</span>
+                        <a href="https://www.adobe.com/products/photoshop.html" target="_blank" class="tool-link">
+                            Learn More <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+
+                    <div class="tool-card">
+                        <h4><i class="fas fa-mobile-alt"></i> Lightroom Mobile</h4>
+                        <p>Powerful photo editing on your phone with professional-grade tools and presets.</p>
+                        <span class="tool-tag">Free (with premium features)</span>
+                        <span class="tool-tag">iOS & Android</span>
+                        <a href="https://www.adobe.com/products/photoshop-lightroom/mobile-app.html" target="_blank" class="tool-link">
+                            Learn More <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+
+                    <div class="tool-card">
+                        <h4><i class="fas fa-globe"></i> Canva</h4>
+                        <p>User-friendly online design tool with photo editing capabilities, perfect for beginners.</p>
+                        <span class="tool-tag">Free (with premium features)</span>
+                        <span class="tool-tag">Web & Mobile</span>
+                        <a href="https://www.canva.com/photo-editor/" target="_blank" class="tool-link">
+                            Learn More <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+
+                    <div class="tool-card">
+                        <h4><i class="fas fa-mobile"></i> Snapseed</h4>
+                        <p>Free, powerful photo editing app by Google with professional tools and filters.</p>
+                        <span class="tool-tag">Free</span>
+                        <span class="tool-tag">iOS & Android</span>
+                        <a href="https://snapseed.online/" target="_blank" class="tool-link">
+                            Learn More <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>📝 Submission Guidelines</h2>
+                    <p>When submitting your edited photo, please follow these guidelines:</p>
+                    <ul style="margin: 1rem 0 1rem 2rem;">
+                        <li>Submit both the original and edited versions of your photo</li>
+                        <li>Minimum resolution: 1200px on the longest side</li>
+                        <li>Accepted formats: JPG or PNG</li>
+                        <li>Include a brief description (100-200 words) of the changes you made</li>
+                        <li>List the tools and techniques you used</li>
+                        <li>Your submission must be your original work</li>
+                    </ul>
+                </div>
+                
+                <div class="section">
+                    <h2>🏆 Submit Your Edited Photo</h2>
+                    <p>Once you've finished editing your photo, submit both versions using the button below. We can't wait to see your creative edits!</p>
+                    
+                    <div class="btn-group">
+                        <a href="#" class="btn btn-primary" id="submitWork">
+                            <i class="fas fa-upload"></i> Submit Your Edit
+                        </a>
+                        <a href="../earning-ways.html" class="btn btn-outline">
+                            <i class="fas fa-arrow-left"></i> Back to Challenges
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Handle form submission
+        document.getElementById('submitWork').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Thank you for your submission! Your photo edit is under review. You will receive your reward within 24-48 hours after approval.');
+            // In a real application, this would open a form to upload files and submit the photos
+        });
+    </script>
+</body>
+</html>
